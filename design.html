@@ -9,55 +9,56 @@
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: a left-rail numbered spec book. A narrow sticky chapter index on desktop,
    a wide reading column on the right; every page mock is drawn in CSS at the
    same artboard proportions so the six sections compare at a glance. */
 :root{
-  --bg:#F3F1EC;          /* 月白 porcelain */
-  --bg-2:#EAE7E0;        /* 石灰 stone */
-  --card:#FBFAF7;        /* 宣紙 paper */
-  --fg:#1B1A17;          /* 墨 ink */
-  --fg-2:#5B574F;        /* 灰墨 */
-  --fg-3:#8E8980;        /* 淡墨 */
-  --line:#D9D4CA;
-  --accent:#8F7146;      /* 煙燻琥珀 bronze */
-  --accent-2:#B59A6E;    /* 香檳 champagne */
-  --accent-soft:#EFE6D6;
-  --sage:#6F7F6B;        /* 可預約 */
-  --sage-soft:#E4EAE1;
-  --amber:#A8783A;       /* 已預訂 */
-  --amber-soft:#F1E6D1;
-  --mute:#8E8980;        /* 已送養 */
-  --mute-soft:#E8E6E1;
-  --shadow:0 1px 2px rgba(27,26,23,.06),0 12px 32px -16px rgba(27,26,23,.18);
-  --font-display:"Cormorant Garamond","Noto Serif TC","Songti TC",Georgia,serif;
-  --font-head:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
-  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --radius:4px;
-  --radius-lg:10px;
+  --bg:#EFE2CA;          /* 奶油 cream，主色 */
+  --bg-2:#E7D7B9;        /* 深奶油，區塊交替底 */
+  --card:#FAF4E8;        /* 紙白，卡片 */
+  --fg:#2A1F14;          /* 深焙棕，文字 */
+  --fg-2:#5E4A33;
+  --fg-3:#735D41;
+  --line:#DBC9A9;
+  --accent:#7A5C38;      /* 可當文字用的棕 */
+  --accent-2:#AF9273;    /* 拿鐵棕 latte */
+  --accent-soft:#F8E6B8;
+  --honey:#F6D387;       /* 蜂蜜黃 honey */
+  --sage:#4F6B46;        /* 可預約 */
+  --sage-soft:#DCE3C6;
+  --amber:#8A5A16;       /* 已預訂 */
+  --amber-soft:#F8E3B1;
+  --mute:#735D41;        /* 已送養 */
+  --mute-soft:#E2D2B5;
+  --shadow:0 1px 2px rgba(42,31,20,.06),0 12px 32px -16px rgba(42,31,20,.28);
+  --font-display:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-head:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-body:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --radius:14px;
+  --radius-lg:22px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#161513; --bg-2:#1F1E1A; --card:#201F1B;
-    --fg:#EDE9E1; --fg-2:#B9B3A7; --fg-3:#847E73; --line:#35332D;
-    --accent:#C3A572; --accent-2:#9E8358; --accent-soft:#2B2620;
-    --sage:#9DB097; --sage-soft:#242A22; --amber:#D1A05F; --amber-soft:#2D2619;
-    --mute:#847E73; --mute-soft:#2A2925;
+    --bg:#1F1810; --bg-2:#281F15; --card:#2E2419;
+    --fg:#EFE2CA; --fg-2:#CDB796; --fg-3:#A08A6C; --line:#43362A;
+    --accent:#F6D387; --accent-2:#AF9273; --accent-soft:#3A2E1D; --honey:#F6D387;
+    --sage:#A9C09B; --sage-soft:#2B3324; --amber:#F6D387; --amber-soft:#3A2E1D;
+    --mute:#A08A6C; --mute-soft:#34291D;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#161513; --bg-2:#1F1E1A; --card:#201F1B;
-  --fg:#EDE9E1; --fg-2:#B9B3A7; --fg-3:#847E73; --line:#35332D;
-  --accent:#C3A572; --accent-2:#9E8358; --accent-soft:#2B2620;
-  --sage:#9DB097; --sage-soft:#242A22; --amber:#D1A05F; --amber-soft:#2D2619;
-  --mute:#847E73; --mute-soft:#2A2925;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);
-  color-scheme:dark;
+    --bg:#1F1810; --bg-2:#281F15; --card:#2E2419;
+    --fg:#EFE2CA; --fg-2:#CDB796; --fg-3:#A08A6C; --line:#43362A;
+    --accent:#F6D387; --accent-2:#AF9273; --accent-soft:#3A2E1D; --honey:#F6D387;
+    --sage:#A9C09B; --sage-soft:#2B3324; --amber:#F6D387; --amber-soft:#3A2E1D;
+    --mute:#A08A6C; --mute-soft:#34291D;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);
+    color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.75;font-weight:400;
@@ -150,7 +151,7 @@ td.mono,.mono{font-family:var(--font-mono);font-size:12.5px;color:var(--fg-2)}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-body);font-size:13px;letter-spacing:.12em;padding:12px 22px;border-radius:var(--radius);border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
 .btn:hover{transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--fg)}
-.btn.gold{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.gold{background:var(--honey);border-color:var(--honey);color:#2A1F14}
 .btn.text{background:transparent;border-color:transparent;color:var(--fg);padding-inline:0;border-bottom:1px solid var(--accent);border-radius:0}
 .btn .arr{font-family:var(--font-display);font-size:16px;line-height:1}
 .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.08em;padding:4px 11px;border-radius:999px;font-weight:500}
@@ -274,7 +275,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
   <div>
     <div class="eyebrow">Design Specification · v1.0</div>
     <h1>Qiqi Cattery<br>官方網站<em> 設計書</em></h1>
-    <p class="lede">依據專案報價單 QT-2026-002 的六個功能專區，定義網站的視覺語言、資訊架構、頁面版面、元件規範與後台設計。風格定位為「安靜的高級感」：留白充足、襯線標題、低彩度琥珀點綴，讓貓咪的照片成為畫面主角。</p>
+    <p class="lede">依據專案報價單 QT-2026-002 的六個功能專區，定義網站的視覺語言、資訊架構、頁面版面、元件規範與後台設計。風格定位為「溫暖而俐落」：奶油底色、粗黑體大標題、蜂蜜黃點綴與大圓角，讓貓咪與店內的照片成為畫面主角。（2026-11 改版）</p>
   </div>
   <div class="meta">
     <div>依據文件 <b>貓舍網站_報價單_v4</b></div>
@@ -309,7 +310,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
 
   <div class="grid principles">
     <div class="principle"><div class="k">Quiet</div><h4>安靜的畫面</h4><p>大面積留白、單一主色、極少裝飾線。每一屏只講一件事，讓視線停在貓咪身上。</p></div>
-    <div class="principle"><div class="k">Editorial</div><h4>雜誌式排版</h4><p>襯線中文標題搭配無襯線內文，照片以 4:5 直式為主，版面像一本精裝的育種圖鑑而不是電商列表。</p></div>
+    <div class="principle"><div class="k">Editorial</div><h4>大標題與便當格</h4><p>全站使用無襯線字體，標題加粗、字距收緊。照片以 4:5 直式為主，首頁用便當格把店內照片與重點數字排在一起。</p></div>
     <div class="principle"><div class="k">Trust</div><h4>可驗證的信任</h4><p>血統書、疫苗、基因檢測不藏在文字裡，而是以清楚的資料卡呈現。狀態標示永遠一致，不讓飼主猜。</p></div>
   </div>
 
@@ -338,41 +339,41 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
   <div class="sec-head"><div class="num">02</div><div><h2>視覺系統</h2><p>色彩、字體、間距與質感的規格。所有頁面與元件都從這組 token 衍生，不另外取色。</p></div></div>
 
   <h3>色彩</h3>
-  <p class="prose">底色取自宣紙與月白，而非純白，讓照片的白毛與畫面有層次差。主色「煙燻琥珀」只用在一處強調、連結與分隔符號，面積控制在畫面的 5% 以下。狀態色獨立於主色，避免「可預約」看起來像裝飾。</p>
+  <p class="prose">全站圍繞業主指定的三個顏色：奶油 #EFE2CA 是主色，用作頁面底色；拿鐵棕 #AF9273 用於裝飾、框線與懸停；蜂蜜黃 #F6D387 只用在重點（主要按鈕、數字格、標籤）。文字用的深焙棕由這三色延伸而來，因為拿鐵棕直接當文字對比不足。狀態色獨立於主色，避免「可預約」看起來像裝飾。</p>
   <div class="grid swatches" style="margin-top:18px">
-    <div class="sw big"><div class="chip" style="background:#F3F1EC"></div><div class="lbl"><b>月白 Porcelain</b><span>#F3F1EC · 頁面底色</span></div></div>
-    <div class="sw big"><div class="chip" style="background:#FBFAF7;border-bottom:1px solid var(--line)"></div><div class="lbl"><b>宣紙 Paper</b><span>#FBFAF7 · 卡片、導覽列</span></div></div>
-    <div class="sw big"><div class="chip" style="background:#EAE7E0"></div><div class="lbl"><b>石灰 Stone</b><span>#EAE7E0 · 區塊交替底</span></div></div>
-    <div class="sw big"><div class="chip" style="background:#1B1A17"></div><div class="lbl"><b>墨 Ink</b><span>#1B1A17 · 標題、頁尾、主按鈕</span></div></div>
-    <div class="sw big"><div class="chip" style="background:#8F7146"></div><div class="lbl"><b>煙燻琥珀 Bronze</b><span>#8F7146 · 主強調色</span></div></div>
-    <div class="sw big"><div class="chip" style="background:#B59A6E"></div><div class="lbl"><b>香檳 Champagne</b><span>#B59A6E · 懸停、細線裝飾</span></div></div>
+    <div class="sw big"><div class="chip" style="background:#EFE2CA;border-bottom:1px solid var(--line)"></div><div class="lbl"><b>奶油 Cream</b><span>#EFE2CA · 主色，頁面底色</span></div></div>
+    <div class="sw big"><div class="chip" style="background:#AF9273"></div><div class="lbl"><b>拿鐵棕 Latte</b><span>#AF9273 · 裝飾、框線、懸停</span></div></div>
+    <div class="sw big"><div class="chip" style="background:#F6D387"></div><div class="lbl"><b>蜂蜜黃 Honey</b><span>#F6D387 · 重點按鈕、數字格、標籤</span></div></div>
+    <div class="sw big"><div class="chip" style="background:#FAF4E8;border-bottom:1px solid var(--line)"></div><div class="lbl"><b>紙白 Paper</b><span>#FAF4E8 · 卡片、導覽列</span></div></div>
+    <div class="sw big"><div class="chip" style="background:#E7D7B9"></div><div class="lbl"><b>深奶油 Deep cream</b><span>#E7D7B9 · 區塊交替底</span></div></div>
+    <div class="sw big"><div class="chip" style="background:#2A1F14"></div><div class="lbl"><b>深焙棕 Espresso</b><span>#2A1F14 · 文字、頁尾、主按鈕</span></div></div>
   </div>
   <div class="grid swatches" style="margin-top:14px">
-    <div class="sw"><div class="chip" style="background:#5B574F"></div><div class="lbl"><b>灰墨</b><span>#5B574F · 內文</span></div></div>
-    <div class="sw"><div class="chip" style="background:#8E8980"></div><div class="lbl"><b>淡墨</b><span>#8E8980 · 輔助文字</span></div></div>
-    <div class="sw"><div class="chip" style="background:#D9D4CA"></div><div class="lbl"><b>線</b><span>#D9D4CA · 分隔線、邊框</span></div></div>
-    <div class="sw"><div class="chip" style="background:#6F7F6B"></div><div class="lbl"><b>可預約 Sage</b><span>#6F7F6B · 狀態</span></div></div>
-    <div class="sw"><div class="chip" style="background:#A8783A"></div><div class="lbl"><b>已預訂 Amber</b><span>#A8783A · 狀態</span></div></div>
-    <div class="sw"><div class="chip" style="background:#8E8980"></div><div class="lbl"><b>已送養 Mute</b><span>#8E8980 · 狀態</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5E4A33"></div><div class="lbl"><b>可可</b><span>#5E4A33 · 內文</span></div></div>
+    <div class="sw"><div class="chip" style="background:#735D41"></div><div class="lbl"><b>淺可可</b><span>#735D41 · 輔助文字</span></div></div>
+    <div class="sw"><div class="chip" style="background:#DBC9A9"></div><div class="lbl"><b>線</b><span>#DBC9A9 · 分隔線、邊框</span></div></div>
+    <div class="sw"><div class="chip" style="background:#4F6B46"></div><div class="lbl"><b>可預約 Sage</b><span>#4F6B46 · 狀態</span></div></div>
+    <div class="sw"><div class="chip" style="background:#8A5A16"></div><div class="lbl"><b>已預訂 Amber</b><span>#8A5A16 · 狀態</span></div></div>
+    <div class="sw"><div class="chip" style="background:#735D41"></div><div class="lbl"><b>已送養 Mute</b><span>#735D41 · 狀態</span></div></div>
   </div>
 
   <h3>字體</h3>
-  <p class="prose">中文標題用思源宋體（Noto Serif TC），英文品牌字與數字裝飾用 Cormorant Garamond，內文用思源黑體（Noto Sans TC）。資料類欄位（出生日期、晶片號碼、檢測結果）用 IBM Plex Mono 的等寬數字對齊。四套字體皆為 Google Fonts，授權可商用。</p>
+  <p class="prose">中文全站使用思源黑體（Noto Sans TC），英文與數字使用 Figtree。標題以字重（700 到 900）與收緊的字距區分層級，不再使用襯線體。資料類欄位（出生日期、晶片號碼）用等寬數字對齊。兩套字體皆為 Google Fonts，授權可商用。</p>
   <div class="note" style="margin-top:18px">
-    <div class="spec"><div class="k"><b>Display</b>Cormorant Garamond 400 / Italic<br>52–72px · 品牌字、章節頁首</div><div class="t-display">Qiqi <i>Cattery</i></div></div>
-    <div class="spec"><div class="k"><b>H1</b>Noto Serif TC 600<br>38px · 頁面主標</div><div class="t-h1">讓每一隻貓，都在被期待中出生</div></div>
-    <div class="spec"><div class="k"><b>H2</b>Noto Serif TC 600<br>26px · 區塊標題</div><div class="t-h2">本季幼貓 · 2026 春</div></div>
-    <div class="spec"><div class="k"><b>H3</b>Noto Serif TC 600<br>19px · 卡片名稱</div><div class="t-h3">Luna 的孩子 · 藍金漸層</div></div>
-    <div class="spec"><div class="k"><b>Body</b>Noto Sans TC 400<br>16px / 1.85 · 內文</div><div class="t-body">我們是以家庭式環境繁育的英國短毛貓貓舍。每一胎幼貓都在家中出生、與人共同生活，離家前完成兩劑疫苗、驅蟲與基因檢測。</div></div>
+    <div class="spec"><div class="k"><b>Display</b>Figtree + Noto Sans TC 900<br>52–72px · 品牌字、章節頁首</div><div class="t-display">Qiqi <i>Cattery</i></div></div>
+    <div class="spec"><div class="k"><b>H1</b>Noto Sans TC 900<br>38px · 頁面主標</div><div class="t-h1">讓每一隻貓，都在被期待中出生</div></div>
+    <div class="spec"><div class="k"><b>H2</b>Noto Sans TC 800<br>26px · 區塊標題</div><div class="t-h2">本季幼貓 · 2026 春</div></div>
+    <div class="spec"><div class="k"><b>H3</b>Noto Sans TC 700<br>19px · 卡片名稱</div><div class="t-h3">Luna 的孩子 · 藍金漸層</div></div>
+    <div class="spec"><div class="k"><b>Body</b>Noto Sans TC 400<br>16px / 1.85 · 內文</div><div class="t-body">我們是位於新竹竹北的英國短毛貓舍。幼貓滿 16 週、完成三劑疫苗、驅蟲與基因檢測後才離家。</div></div>
     <div class="spec"><div class="k"><b>Small</b>Noto Sans TC 400<br>13px · 說明、圖說</div><div class="t-small">照片攝於 8 週齡，實際花色會隨成長略有變化。</div></div>
-    <div class="spec"><div class="k"><b>Label</b>IBM Plex Mono 400<br>11px · 字距 .18em · 分類標籤</div><div class="t-label">British Shorthair · Female · Born 2026.03.12</div></div>
-    <div class="spec"><div class="k"><b>Data</b>IBM Plex Mono 400<br>14px · 表格數字</div><div class="t-data">晶片 900 1150 0012 3456　FIV/FeLV 陰性　PKD N/N</div></div>
+    <div class="spec"><div class="k"><b>Label</b>Figtree 500<br>11px · 字距 .18em · 分類標籤</div><div class="t-label">British Shorthair · Female · Born 2026.03.12</div></div>
+    <div class="spec"><div class="k"><b>Data</b>Figtree 400（等寬數字）<br>14px · 表格數字</div><div class="t-data">晶片 900 1150 0012 3456　FIV/FeLV 陰性　PKD N/N</div></div>
   </div>
 
   <h3>間距、圓角與質感</h3>
   <div class="grid g3">
     <div class="note"><div class="eyebrow">Spacing</div><p class="prose" style="font-size:14px">8px 基準格。區塊間距 96 / 128px（手機 64px），卡片內距 24px，內容欄最大寬度 1180px，單欄文字寬度 66 字。</p></div>
-    <div class="note"><div class="eyebrow">Radius</div><p class="prose" style="font-size:14px">按鈕與輸入框 4px，卡片與照片 10px，狀態標籤全圓。不使用大圓角，維持精裝書的方正感。</p></div>
+    <div class="note"><div class="eyebrow">Radius</div><p class="prose" style="font-size:14px">按鈕與狀態標籤全圓（膠囊形），輸入框 14px，照片與卡片 20 到 28px，主視覺照片 36px。大圓角是這次改版的主要特徵。</p></div>
     <div class="note"><div class="eyebrow">Surface</div><p class="prose" style="font-size:14px">陰影只用在懸停的卡片與彈出層，數值低、擴散大。分隔以 1px 線條與底色深淺切換為主，不堆疊卡片。</p></div>
   </div>
 
@@ -397,11 +398,11 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
     <span class="btn text">查看領養流程</span>
   </div>
   <ul class="list">
-    <li><strong>主按鈕（墨色）</strong>：每頁只出現一顆，對應該頁最重要的動作。</li>
+    <li><strong>主按鈕（深焙棕）</strong>：每頁只出現一顆，對應該頁最重要的動作。</li>
     <li><strong>線框按鈕</strong>：次要動作，與主按鈕並列時放右側。</li>
-    <li><strong>琥珀按鈕</strong>：只用於表單送出，讓「送出」在長表單中可被找到。</li>
-    <li><strong>文字按鈕</strong>：內文中的導引，底線用琥珀色。</li>
-    <li>字距 .12em，高度 44px，手機上全寬。懸停上移 1px 並加深，無其他特效。</li>
+    <li><strong>蜂蜜黃按鈕</strong>：只用於表單送出，讓「送出」在長表單中可被找到。</li>
+    <li><strong>文字按鈕</strong>：內文中的導引，底線用棕色。</li>
+    <li>膠囊形，高度 46px（主視覺用 54px），字重 600。懸停上移 1px 並加陰影，無其他特效。</li>
   </ul>
 
   <h3>狀態標籤</h3>
@@ -443,7 +444,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
     <div class="field"><label>聯絡方式（Line ID 或手機）</label><input class="in" id="f-contact" placeholder="@qiqi_fan" aria-label="聯絡方式"></div>
     <div class="field"><label>想詢問的幼貓</label><input class="in" id="f-kitten" value="Hazel（藍金漸層）" aria-label="想詢問的幼貓"></div>
   </div>
-  <p class="prose">底線式輸入框，聚焦時底線轉為琥珀色。錯誤訊息直接寫在欄位下方，說明怎麼修正。從幼貓詳情頁進入表單時自動帶入該貓名字。</p>
+  <p class="prose">填滿式圓角輸入框，聚焦時外框轉為棕色並帶蜂蜜黃光暈。錯誤訊息直接寫在欄位下方，說明怎麼修正。從幼貓詳情頁進入表單時自動帶入該貓名字。</p>
 </section>
 
 <!-- 04 -->
@@ -571,7 +572,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
   </div>
 
   <h3>領養流程與須知 /adopt</h3>
-  <p class="prose">以縱向時間軸呈現六個步驟：線上詢問、預約參觀、確認與訂金、等待離家（12 週）、接貓日、終身諮詢。每步一段 60 字以內的說明。下方放「領養須知」手風琴：費用包含項目、健康保證、退換政策、不開放的情況。文案由客戶提供。</p>
+  <p class="prose">以縱向時間軸呈現六個步驟：線上詢問、預約參觀、確認與訂金、等待離家（16 週）、接貓日、終身諮詢。每步一段 60 字以內的說明。下方放「領養須知」手風琴：費用包含項目、健康保證、退換政策、不開放的情況。文案由客戶提供。</p>
 </section>
 
 <!-- 07 -->
@@ -750,7 +751,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
 
   <h3>待業主確認的事項</h3>
   <ul class="list">
-    <li>貓舍正式名稱、英文名與是否已有 Logo；若無，本書以 Cormorant 字體排印的「Qiqi Cattery」作為暫定字標。</li>
+    <li>貓舍正式名稱、英文名與是否已有 Logo；若無，已取得貓舍 Logo，導覽列使用 Logo 加中文店名。</li>
     <li>主要繁育品種（本書以英國短毛貓為示意，會影響配色調性與照片風格）。</li>
     <li>幼貓是否公開顯示價格區間，或僅於詢問後告知。</li>
     <li>已送養幼貓是否保留在列表中以灰階顯示，或僅進入送養相簿。</li>
