@@ -198,9 +198,8 @@ main{min-height:60vh}
 .notice li a:hover{color:var(--accent)}
 
 /* Space */
-.space{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
-.space .ph{aspect-ratio:1}
-.space .ph:first-child{aspect-ratio:auto;grid-row:span 1}
+.space{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.space .ph{aspect-ratio:3/4}
 .space-words{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap}
 .space-words div{font-size:14px;color:var(--fg-2)}
 .space-words b{display:block;font-family:var(--head);font-size:18px;color:var(--fg);font-weight:600}
@@ -318,6 +317,7 @@ main{min-height:60vh}
 .article li+li{margin-top:.5em}
 .article h2{color:var(--fg);font-size:26px;margin:2.4em 0 .8em}
 .article .ph{aspect-ratio:16/9;margin:2.4em 0}
+.article .ph.photo{aspect-ratio:4/5}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .team .ph{width:96px;height:96px;border-radius:50%;margin-bottom:16px}
 .team b{font-family:var(--head);font-size:18px;font-weight:600;display:block}
@@ -445,8 +445,7 @@ footer .legal .wrap{display:flex;justify-content:space-between;gap:12px;padding-
   .hero .copy .inner{padding:0 20px}
   .hero h1{font-size:30px}
   .story,.notice,.contact{grid-template-columns:1fr}
-  .space{grid-template-columns:1fr 1fr}
-  .space .ph:first-child{grid-column:span 2;aspect-ratio:16/10}
+  .space{gap:10px}
   .sec-title h2{font-size:26px}
   .thumbs{grid-template-columns:repeat(5,1fr)}
   .info h1{font-size:32px}
@@ -592,7 +591,7 @@ views.home = () => {
   <section class="section"><div class="wrap story">
     <div><h2>每一隻貓咪都不是商品，而是值得被珍惜的生命</h2><p>錡錡貓舍的高雄總店成立至今 2 年，2026 年起在竹北開設分店，團隊累積 8 年寵物行業資歷。我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心。</p><p>我們不追求提早交付，更不因商業考量而犧牲幼貓的健康與成長需求。幼貓滿 16 週、完成三劑疫苗與健康檢查後，才會前往新家。</p>
       <div class="facts"><div><b>8</b>年寵物行業資歷</div><div><b>3</b>劑核心疫苗</div><div><b>16</b>週才離家</div></div></div>
-    ${ph('v3')}
+    ${ph('v3','','','shop-reception.jpg','錡錡貓舍店內的櫃檯與招牌牆')}
   </div></section>
   <section class="section tight"><div class="wrap">${secTitle('本季幼貓','Luna 與 Atlas 的孩子，2026 年 9 月 14 日出生。','<a class="link" href="#kittens">查看全部幼貓</a>')}
     <div class="grid g4">${live.map(kcard).join('')}</div></div></section>
@@ -601,7 +600,7 @@ views.home = () => {
     <div><h3>沒有合適的孩子？</h3><p style="color:var(--fg-2);margin-top:12px;max-width:28em">登記候補，下一胎出生時我們會第一時間告訴您。可以註明偏好的花色與性別。</p><div style="margin-top:22px"><a class="btn ghost" href="#waitlist">登記候補</a></div></div>
   </div></section>
   <section class="section"><div class="wrap">${secTitle('貓舍環境','獨立產房、恆溫 24 到 26 度、每日消毒。幼貓滿 4 週後搬到客廳與全家一起生活。')}
-    <div class="space">${ph('v1')}${ph('v2','sq')}${ph('v5','sq')}</div>
+    <div class="space">${ph('v1','','','shop-playroom.jpg','錡錡貓舍的活動區，中央是樹造型貓跳台')}${ph('v2','','','shop-cabins.jpg','錡錡貓舍店內的貓屋與貓咪')}</div>
     <div class="space-words"><div><b>恆溫</b>24 到 26 度，濕度 50% 上下</div><div><b>獨立產房</b>母貓生產前兩週入住</div><div><b>每日消毒</b>食器、砂盆與地面</div></div>
   </div></section>
   <section class="section stone" id="home-contact"><div class="wrap contact">
@@ -683,7 +682,7 @@ views.about = () => `
     <p>錡錡貓舍的高雄總店成立至今 2 年，2026 年起在竹北開設分店，團隊累積 8 年寵物行業資歷。</p>
     <p>我們始終相信，繁育不只是延續美好的血統，更是一份對生命的承諾與責任。</p>
     <p>我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心，重視每一隻幼貓的健康、性格及成長過程，提供乾淨、舒適且安心的生活環境，讓孩子們在充滿愛的環境中健康成長。</p>
-    ${ph('v1','wide')}
+    ${ph('v1','','','shop-cabins.jpg','錡錡貓舍店內的貓屋與貓咪')}
     <h2>我們的繁育與照護原則</h2>
     <ul><li>重視種貓的健康管理與遺傳疾病篩檢。</li><li>幼貓皆須完成三劑核心疫苗接種。</li><li>完成基礎驅蟲、獸醫健康檢查及相關基因檢測。</li><li>重視幼貓的社會化訓練與日常互動。</li><li>確認幼貓能夠獨立進食、使用貓砂，且健康狀況穩定。</li><li>提供新手飼養指導與售後關懷服務。</li></ul>
     <h2>幼貓幾週才可以到新家？</h2>

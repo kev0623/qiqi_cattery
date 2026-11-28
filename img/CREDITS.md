@@ -19,3 +19,7 @@
 | sage.jpg | Silver & white kittens | Ms Salo | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Silver_%26_white_kittens_(7687774432).jpg |
 | teddy.jpg | NASHKA | POSEIDON69 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:NASHKA.jpg |
 | atlas.jpg | British Shorthair cat on September 25, 2021 (cropped) | George E. Koronaios | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:British_Shorthair_cat_on_September_25,_2021_(cropped_2023).jpg |
+
+## 貓舍自有照片
+
+`shop-reception.jpg`、`shop-cabins.jpg`、`shop-playroom.jpg` 為錡錡貓舍提供的店內照片，版權屬貓舍所有。
