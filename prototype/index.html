@@ -306,6 +306,8 @@ main{min-height:60vh}
 /* About */
 .article{max-width:66ch;color:var(--fg-2);font-size:16.5px;line-height:1.95}
 .article p+p{margin-top:1.4em}
+.article ul{list-style:disc;margin:1.2em 0;padding-left:1.4em}
+.article li+li{margin-top:.5em}
 .article h2{color:var(--fg);font-size:26px;margin:2.4em 0 .8em}
 .article .ph{aspect-ratio:16/9;margin:2.4em 0}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -549,9 +551,9 @@ const news = [
 ];
 const faq = [
   ['預約與參觀',[['參觀一定要預約嗎？','是的。為了幼貓與母貓的健康，我們採預約制，每個時段只接待一組家庭。可透過 Line 或網站表單預約。'],['可以帶小孩或其他寵物來參觀嗎？','歡迎帶小孩，請陪同並避免抱起幼貓。為了防疫，請勿攜帶其他寵物。']]],
-  ['費用與訂金',[['幼貓的價格？','依花色與血統不同，我們會在您詢問後以 Line 告知。費用包含晶片、兩劑疫苗、驅蟲、基因檢測、血統書與離家禮包。'],['訂金如何支付？','確認預訂後，以匯款支付 30% 訂金，餘款於接貓日支付。目前不提供線上刷卡。']]],
-  ['健康保證',[['幼貓離家前做了哪些檢查？','兩劑三合一疫苗、體內外驅蟲、植入晶片、PKD 與 HCM 基因檢測、以及獸醫師健康檢查。'],['有健康保證嗎？','接貓後 7 天內的傳染病由我們負責，先天性遺傳疾病保證一年。詳細條款會在合約中列明。']]],
-  ['接貓之後',[['幼貓幾週可以帶回家？','滿 12 週，且完成第二劑疫苗後。這是幼貓社會化與免疫最重要的時期，我們不會提早送出。'],['接回家後有問題可以問你們嗎？','當然。每一個 Qiqi 的孩子都有終身諮詢，我們也會邀請您加入飼主群組。']]],
+  ['費用與訂金',[['幼貓的價格？','依花色與血統不同，我們會在您詢問後以 Line 告知。費用包含晶片、三劑疫苗、驅蟲、基因檢測、血統書與離家禮包。'],['訂金如何支付？','確認預訂後，以匯款支付 30% 訂金，餘款於接貓日支付。目前不提供線上刷卡。']]],
+  ['健康保證',[['幼貓離家前做了哪些檢查？','三劑核心疫苗、基礎驅蟲、植入晶片、PKD 與 HCM 基因檢測、以及獸醫師健康檢查。'],['有健康保證嗎？','接貓後 7 天內的傳染病由我們負責，先天性遺傳疾病保證一年。詳細條款會在合約中列明。']]],
+  ['接貓之後',[['幼貓幾週可以帶回家？','原則上滿 16 週齡（約四個月），並完成三劑疫苗、健康檢查及相關基因檢測，經獸醫評估健康狀況穩定後，才會安排前往新家。我們不追求提早交付。'],['接回家後有問題可以問你們嗎？','當然。每一個 Qiqi 的孩子都有終身諮詢，我們也會邀請您加入飼主群組。']]],
 ];
 const stories = [
   {q:'第一天晚上她就跳上床睡在我枕頭旁邊，像是本來就住在這裡。',by:'Nori 的家人，2026 年 7 月接貓',v:'v2'},
@@ -577,11 +579,11 @@ views.home = () => {
   const live = kittens.filter(k => k.status !== 'adopted').slice(0,4);
   return `
   <section class="hero"><div class="wrap">${ph('v1','wide','',  'hero.jpg','三隻英國短毛貓幼貓坐在鋼琴上')}</div>
-    <div class="copy"><div class="inner"><h1>讓每一隻貓，都在被期待中出生</h1><p class="sub">家庭式繁育的英國短毛貓舍。每一胎都在家中出生、與人共同生活，滿 12 週才離家。</p><div class="acts"><a class="btn" href="#kittens">看看本季幼貓</a><a class="link" href="#adopt">了解領養流程</a></div></div></div>
+    <div class="copy"><div class="inner"><h1>讓每一隻貓，都在被期待中出生</h1><p class="sub">家庭式繁育的英國短毛貓舍。每一胎都在家中出生、與人共同生活，滿 16 週才離家。</p><div class="acts"><a class="btn" href="#kittens">看看本季幼貓</a><a class="link" href="#adopt">了解領養流程</a></div></div></div>
   </section>
   <section class="section"><div class="wrap story">
-    <div><h2>一間在家裡的貓舍，而不是一座貓的工廠</h2><p>Qiqi 從 2023 年開始，只養英國短毛貓，一次只讓一到兩隻母貓懷孕。孩子們在客廳長大，聽吸塵器的聲音、被小孩抱、和狗相處，離家時已經知道人是可以信任的。</p><p>我們不追求數量。每年大約三胎，每一隻都要我們自己願意留下來，才會讓他去別人家。</p>
-      <div class="facts"><div><b>3</b>隻種貓</div><div><b>11</b>個孩子找到家</div><div><b>12</b>週才離家</div></div></div>
+    <div><h2>每一隻貓咪都不是商品，而是值得被珍惜的生命</h2><p>錡錡貓舍的高雄總店成立至今 2 年，2026 年起在竹北開設分店，團隊累積 8 年寵物行業資歷。我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心。</p><p>我們不追求提早交付，更不因商業考量而犧牲幼貓的健康與成長需求。幼貓滿 16 週、完成三劑疫苗與健康檢查後，才會前往新家。</p>
+      <div class="facts"><div><b>8</b>年寵物行業資歷</div><div><b>3</b>劑核心疫苗</div><div><b>16</b>週才離家</div></div></div>
     ${ph('v3')}
   </div></section>
   <section class="section tight"><div class="wrap">${secTitle('本季幼貓','Luna 與 Atlas 的孩子，2026 年 9 月 14 日出生。','<a class="link" href="#kittens">查看全部幼貓</a>')}
@@ -622,7 +624,7 @@ views.kitten = slug => {
   const cta = k.status==='available' ? `<a class="btn" href="#inquiry" data-kitten="${k.slug}">預約看貓</a><a class="link" href="#adopt" style="justify-self:start">了解領養流程</a><p class="note">預約後一個工作天內以 Line 回覆。參觀每時段只接待一組家庭。</p>`
     : k.status==='reserved' ? `<a class="btn" href="#waitlist">加入候補名單</a><p class="note">${k.name} 已有家庭預訂。若預訂取消或下一胎出生，我們會依候補順序通知。</p>`
     : `<a class="btn ghost" href="#gallery">看送養相簿</a><a class="btn" href="#waitlist">加入候補名單</a><p class="note">${k.name} 已經到新家了。</p>`;
-  const checks = [['vaccine','兩劑疫苗'],['deworm','體內外驅蟲'],['chip','植入晶片'],['genetic','基因檢測']];
+  const checks = [['vaccine','三劑疫苗'],['deworm','體內外驅蟲'],['chip','植入晶片'],['genetic','基因檢測']];
   return `
   <section class="page-head" style="padding-bottom:0"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / <a href="#kittens">幼貓找家</a> / ${k.name}</div></div></section>
   <section class="wrap detail">
@@ -670,12 +672,18 @@ views.cat = slug => {
 views.about = () => `
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 關於我們</div><h1>關於我們</h1></div></section>
   <section class="wrap"><div class="article">
-    <p>Qiqi 是一間開在家裡的貓舍。2023 年，我們從一隻叫 Atlas 的藍色英國短毛貓開始，之後是 Luna 和 Coco。三隻貓，一個客廳，一年大約三胎。</p>
-    <p>我們相信幼貓的性格有一半來自頭 12 週的生活。所以孩子們不住籠子，滿 4 週就搬到客廳，聽吸塵器、看電視、被小孩抱、和來訪的狗打招呼。離家的時候，他們已經知道世界是安全的。</p>
+    <p>錡錡貓舍的高雄總店成立至今 2 年，2026 年起在竹北開設分店，團隊累積 8 年寵物行業資歷。</p>
+    <p>我們始終相信，繁育不只是延續美好的血統，更是一份對生命的承諾與責任。</p>
+    <p>我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心，重視每一隻幼貓的健康、性格及成長過程，提供乾淨、舒適且安心的生活環境，讓孩子們在充滿愛的環境中健康成長。</p>
     ${ph('v1','wide')}
-    <h2>我們的原則</h2>
-    <p>一隻母貓一年最多生一胎。所有種貓都做 PKD 與 HCM 基因檢測，帶因者不繁殖。幼貓滿 12 週、完成兩劑疫苗後才離家，不接受提早帶走。每一個孩子我們都要自己願意留下，才會讓他去別人家。</p>
-    <p>我們不賣給寵物店，不接受代購，也不在沒見過面的情況下成交。參觀的時候，我們也在認識您。</p>
+    <h2>我們的繁育與照護原則</h2>
+    <ul><li>重視種貓的健康管理與遺傳疾病篩檢。</li><li>幼貓皆須完成三劑核心疫苗接種。</li><li>完成基礎驅蟲、獸醫健康檢查及相關基因檢測。</li><li>重視幼貓的社會化訓練與日常互動。</li><li>確認幼貓能夠獨立進食、使用貓砂，且健康狀況穩定。</li><li>提供新手飼養指導與售後關懷服務。</li></ul>
+    <h2>幼貓幾週才可以到新家？</h2>
+    <p>我們原則上安排幼貓於滿 16 週齡（約四個月）後，並確認完成三劑疫苗、健康檢查及相關基因檢測，經獸醫評估健康狀況穩定，才會安排前往新家。</p>
+    <p>我們不追求提早交付，更不因商業考量而犧牲幼貓的健康與成長需求。</p>
+    <p>對我們而言，每一隻貓咪都不是商品，而是值得被珍惜的生命。</p>
+    <p>我們希望交到家長手中的，不僅是一隻漂亮的貓咪，更是一位健康、親人，能夠陪伴家人長久歲月的家庭成員。</p>
+    <p>用心繁育，以愛守護，讓每一份相遇都成為幸福的開始。</p>
   </div></section>
   <section class="section"><div class="wrap">${secTitle('團隊')}
     <div class="team"><div>${ph('v3')}<b>琪琪</b><span>貓舍主人，WCF 註冊繁育者</span><p>前獸醫助理，負責配種計畫、產房與所有健康紀錄。</p></div><div>${ph('v2')}<b>阿凱</b><span>環境與攝影</span><p>負責貓舍的恆溫設備、每日清潔，以及網站上所有照片。</p></div><div>${ph('v5')}<b>林醫師</b><span>合作獸醫師，安心動物醫院</span><p>所有幼貓離家前的健檢與疫苗由林醫師執行。</p></div></div></div></section>
@@ -693,12 +701,12 @@ views.news = () => `
   <section class="section" style="padding-top:0"><div class="wrap"><div class="news-list">${news.map(n=>`<div class="news-item"><span class="mono">${fmt(n.date)}</span><div><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.body}</p></div></div>`).join('')}</div></div></section>`;
 
 views.adopt = () => {
-  const steps = [['線上詢問','透過 Line 或表單告訴我們您的居住環境與養貓經驗。我們會在一個工作天內回覆。','隨時'],['預約參觀','到貓舍看孩子、看爸媽、看他們生活的地方。每時段只接待一組家庭。','幼貓滿 6 週後'],['確認與訂金','雙方都覺得合適，簽訂領養合約並支付 30% 訂金。','參觀後 3 天內'],['等待離家','孩子完成第二劑疫苗、晶片與健檢。我們每週更新照片與體重。','滿 12 週前'],['接貓日','帶著外出籠來接他。我們交給您一整本紀錄與離家禮包。','滿 12 週'],['終身諮詢','接回家後的任何問題都可以問我們，也歡迎加入飼主群組。','之後的每一天']];
+  const steps = [['線上詢問','透過 Line 或表單告訴我們您的居住環境與養貓經驗。我們會在一個工作天內回覆。','隨時'],['預約參觀','到貓舍看孩子、看爸媽、看他們生活的地方。每時段只接待一組家庭。','幼貓滿 6 週後'],['確認與訂金','雙方都覺得合適，簽訂領養合約並支付 30% 訂金。','參觀後 3 天內'],['等待離家','孩子完成三劑疫苗、晶片與健檢。我們每週更新照片與體重。','滿 16 週前'],['接貓日','帶著外出籠來接他。我們交給您一整本紀錄與離家禮包。','滿 16 週'],['終身諮詢','接回家後的任何問題都可以問我們，也歡迎加入飼主群組。','之後的每一天']];
   return `
-  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 領養流程</div><h1>領養流程與須知</h1><p>從第一次詢問到接貓回家，大約六到八週。</p></div></section>
+  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 領養流程</div><h1>領養流程與須知</h1><p>幼貓滿 16 週才離家，實際等待時間依孩子的週齡而定。</p></div></section>
   <section class="section" style="padding-top:16px"><div class="wrap"><div class="timeline">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="when">${s[2]}</div></div></div>`).join('')}</div></div></section>
   <section class="section tight stone"><div class="wrap">${secTitle('領養須知')}
-    <div style="max-width:720px"><details><summary>費用包含什麼</summary><div class="a">晶片、兩劑三合一疫苗、體內外驅蟲、PKD 與 HCM 基因檢測、獸醫健檢、WCF 血統書、以及一週份的原食與用慣的貓砂。</div></details><details><summary>健康保證</summary><div class="a">接貓後 7 天內的傳染病由我們負責醫療或更換；先天性遺傳疾病保證一年。詳細條款列於領養合約。</div></details><details><summary>什麼情況我們不會送養</summary><div class="a">家中有未結紮的異性貓、計畫放養或散養、租屋處不允許養寵物、或無法親自來參觀的情況。</div></details><details><summary>可以退還嗎</summary><div class="a">如果任何原因無法繼續照顧，請先聯絡我們。Qiqi 的孩子永遠可以回家，我們會協助找下一個家庭。</div></details></div>
+    <div style="max-width:720px"><details><summary>費用包含什麼</summary><div class="a">晶片、三劑核心疫苗、基礎驅蟲、PKD 與 HCM 基因檢測、獸醫健檢、WCF 血統書、以及一週份的原食與用慣的貓砂。</div></details><details><summary>健康保證</summary><div class="a">接貓後 7 天內的傳染病由我們負責醫療或更換；先天性遺傳疾病保證一年。詳細條款列於領養合約。</div></details><details><summary>什麼情況我們不會送養</summary><div class="a">家中有未結紮的異性貓、計畫放養或散養、租屋處不允許養寵物、或無法親自來參觀的情況。</div></details><details><summary>可以退還嗎</summary><div class="a">如果任何原因無法繼續照顧，請先聯絡我們。Qiqi 的孩子永遠可以回家，我們會協助找下一個家庭。</div></details></div>
     <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#inquiry">預約看貓</a><a class="btn ghost" href="#faq">看常見問題</a></div></div></section>`;
 };
 

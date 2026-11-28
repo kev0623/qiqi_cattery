@@ -314,17 +314,17 @@ function litterForm(id){
   const opts = role => { const list = catsOf(role); return list.length ? list.map(c=>`<option value="${esc(c.slug)}" ${l[role==='queen'?'dam':'sire']===c.slug?'selected':''}>${esc(c.name)}</option>`).join('') : `<option value="">尚無${ROLE[role]}，請先到「種貓管理」新增</option>`; };
   openSheet(id ? '編輯這一胎' : '新增一胎', `
     <div class="two"><div class="field"><label>母貓</label><select id="fDam">${opts('queen')}</select></div><div class="field"><label>父貓</label><select id="fSire">${opts('king')}</select></div></div>
-    <div class="two"><div class="field" id="fBirthField"><label>出生日期<em>必填</em></label><input id="fBirth" type="date" value="${l.birth}"></div><div class="field"><label>預計離家日</label><input id="fLeave" type="date" value="${l.leave}"><span class="hint">預設出生後 12 週，可自行調整。</span></div></div>
+    <div class="two"><div class="field" id="fBirthField"><label>出生日期<em>必填</em></label><input id="fBirth" type="date" value="${l.birth}"></div><div class="field"><label>預計離家日</label><input id="fLeave" type="date" value="${l.leave}"><span class="hint">預設出生後 16 週，可自行調整。</span></div></div>
     <div class="field"><label class="switch"><input id="fPub" type="checkbox" ${l.published?'checked':''}><i></i>在網站上顯示這一胎</label><span class="hint">關閉時整胎在前台看不到，適合先建好資料再一次公開。</span></div>
     <div class="pacts"><button class="btn full" id="fSave">${id?'儲存':'建立這一胎'}</button>${id ? `<button class="btn danger full" id="fDel" ${kittensOf(id).length?'disabled title="這一胎還有幼貓，先刪除幼貓才能刪除整胎"':''}>${kittensOf(id).length?'這一胎還有幼貓，無法刪除':'刪除這一胎'}</button>`:''}</div>`,
   el => {
     const birth = el.querySelector('#fBirth'), leave = el.querySelector('#fLeave');
     birth.addEventListener('input', () => el.querySelector('#fBirthField').classList.remove('invalid'));
-    birth.addEventListener('change', () => { if (birth.value && (!leave.value || !id)) leave.value = addDays(birth.value, 84); });
+    birth.addEventListener('change', () => { if (birth.value && (!leave.value || !id)) leave.value = addDays(birth.value, 112); });
     el.querySelector('#fSave').addEventListener('click', () => {
       if (!birth.value) { el.querySelector('#fBirthField').classList.add('invalid'); birth.focus(); return; }
       if (!el.querySelector('#fDam').value || !el.querySelector('#fSire').value) { toast('請先到「種貓管理」新增種公與種母。', true); return; }
-      const v = { dam: el.querySelector('#fDam').value, sire: el.querySelector('#fSire').value, birth: birth.value, leave: leave.value || addDays(birth.value,84), season: seasonOf(birth.value), published: el.querySelector('#fPub').checked };
+      const v = { dam: el.querySelector('#fDam').value, sire: el.querySelector('#fSire').value, birth: birth.value, leave: leave.value || addDays(birth.value,112), season: seasonOf(birth.value), published: el.querySelector('#fPub').checked };
       if (id) { Object.assign(draft.litters[id], v); closeSheet(); change(`修改 ${parentName(v.dam)} × ${parentName(v.sire)} 這一胎`); }
       else { const nid = nextLitterId(v.birth); draft.litters[nid] = { id: nid, ...v }; closeSheet(); change(`新增一胎 ${parentName(v.dam)} × ${parentName(v.sire)}`); }
     });
