@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-586lsyOEd3qzClI0bhnnUsVUEK8PMXctFyUpNlUmEYI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2l57vuPsVP41u1WDS0g9PmbrzQyjM/hlCHctAh8t7a4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>錡錡貓舍</title>
@@ -638,6 +638,8 @@ footer h4{letter-spacing:.02em;font-weight:600}
 .greview h2{font-size:clamp(20px,2.4vw,26px)}
 .greview p{color:var(--fg-2);margin-top:8px;max-width:34em}
 @media (max-width:760px){.greview{padding:26px 22px;border-radius:22px}.greview .score b{font-size:48px}.greview .btn{width:100%}}
+.notice.solo{grid-template-columns:1fr}
+[hidden]{display:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -655,7 +657,7 @@ footer h4{letter-spacing:.02em;font-weight:600}
       <a href="#kittens" data-route="kittens">幼貓找家</a>
       <a href="#cats" data-route="cats">種公種母</a>
       <a href="#about" data-route="about">關於我們</a>
-      <a href="#news" data-route="news">公告</a>
+      <a href="#news" data-route="news" data-news-link>公告</a>
       <a href="#home-contact" data-route="contact">聯絡</a>
     </nav>
     <div class="right">
@@ -672,7 +674,7 @@ footer h4{letter-spacing:.02em;font-weight:600}
     <a href="#kittens">幼貓找家<small>Kittens</small></a>
     <a href="#cats">種公種母<small>Kings and Queens</small></a>
     <a href="#about">關於我們<small>About</small></a>
-    <a href="#news">公告<small>News</small></a>
+    <a href="#news" data-news-link>公告<small>News</small></a>
     <a href="#adopt">領養流程<small>How to adopt</small></a>
   </nav>
   <div class="theme-row"><span>顯示模式</span><button class="theme" data-theme-toggle aria-label="切換日間或夜間模式"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
@@ -684,7 +686,7 @@ footer h4{letter-spacing:.02em;font-weight:600}
 <footer>
   <div class="wrap">
     <div><span class="brand">錡錡貓舍<small>Meow x Qi Qi cattery</small></span><p>位於新竹竹北的英國短毛貓舍。參觀採預約制，歡迎先透過 Line 與我們聊聊。</p></div>
-    <div><h4>瀏覽</h4><ul><li><a href="#kittens">幼貓找家</a></li><li><a href="#cats">種公種母</a></li><li><a href="#about">關於我們</a></li><li><a href="#news">公告</a></li></ul></div>
+    <div><h4>瀏覽</h4><ul><li><a href="#kittens">幼貓找家</a></li><li><a href="#cats">種公種母</a></li><li><a href="#about">關於我們</a></li><li data-news-link><a href="#news">公告</a></li></ul></div>
     <div><h4>領養</h4><ul><li><a href="#adopt">領養流程與須知</a></li><li><a href="#faq">常見問題</a></li><li><a href="#inquiry">預約看貓</a></li><li><a href="#waitlist">登記候補</a></li></ul></div>
     <div><h4>聯絡</h4><ul><li>Line 官方帳號 <span class="mono">@252djadk</span></li><li><a href="tel:+886976737264">電話 <span class="mono">0976 737 264</span></a></li><li><a href="https://www.instagram.com/qiqi_28777/" target="_blank" rel="noopener">Instagram <span class="mono">@qiqi_28777</span></a></li><li><a href="https://www.facebook.com/p/%E9%8C%A1%E9%8C%A1%E8%B2%93%E8%88%8D-Meow-x-Qi-Qi-cattery-61591605988475/" target="_blank" rel="noopener">Facebook 錡錡貓舍 Meow x Qi Qi cattery</a></li><li><a href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener">302 新竹縣竹北市中華路 288 號，在 Google 地圖查看</a></li><li>特定寵物業許可證 特寵業字第 D1150168 號</li></ul></div>
   </div>
@@ -721,11 +723,8 @@ async function loadData(){
   } catch(e) { console.warn('載入 data/site.json 失敗', e); }
 }
 const catLitters = slug => Object.keys(litters).filter(id=>litters[id].dam===slug||litters[id].sire===slug);
-const news = [
-  {date:'2026-11-02',tag:'新胎公告',title:'Luna 與 Atlas 的孩子開放預約',body:'9 月 14 日出生的三隻幼貓已滿 7 週，照片與影片已更新至幼貓找家。預計 12 月 7 日起陸續離家。'},
-  {date:'2026-09-28',tag:'展賽紀錄',title:'Luna 於 WCF 台北秋季展獲 Best in Variety',body:'感謝評審與工作人員。Luna 回家後第一件事是去看她的孩子。'},
-  {date:'2026-08-15',tag:'下一胎預告',title:'Coco 預計明年春季配種',body:'Coco 休息一年後，預計 2027 年 3 月再次配種。想等 Coco 的孩子的家庭，可先登記候補並註明偏好。'},
-];
+/* 公告：目前沒有正式公告。要新增時在這裡加一筆 {date:'2026-12-01',tag:'分類',title:'標題',body:'內文'}，導覽列的「公告」連結會自動出現。 */
+const news = [];
 const faq = [
   ['預約與參觀',[['參觀一定要預約嗎？','是的。為了幼貓與母貓的健康，我們採預約制，每個時段只接待一組家庭。可透過 Line 或網站表單預約。'],['可以帶小孩或其他寵物來參觀嗎？','歡迎帶小孩，請陪同並避免抱起幼貓。為了防疫，請勿攜帶其他寵物。']]],
   ['費用與訂金',[['幼貓的價格？','依花色與血統不同，我們會在您詢問後以 Line 告知。費用包含晶片、三劑疫苗、驅蟲、基因檢測、血統書與離家禮包。'],['訂金如何支付？','確認預訂後，以匯款支付 30% 訂金，餘款於接貓日支付。目前不提供線上刷卡。']]],
@@ -776,8 +775,8 @@ views.home = () => {
       <a class="t paper g" href="#inquiry"><div><span>參觀採預約制</span><p>每個時段只接待一組家庭</p></div><em>預約看貓</em></a>
     </div>
   </div></section>
-  <section class="section tight" style="padding-top:0"><div class="wrap notice">
-    <div><h3>最新公告</h3><ul>${news.slice(0,3).map(n=>`<li><span class="mono">${fmt(n.date)}</span><a href="#news">${n.title}</a></li>`).join('')}</ul></div>
+  <section class="section tight" style="padding-top:0"><div class="wrap notice${news.length?'':' solo'}">
+    ${news.length?`<div><h3>最新公告</h3><ul>${news.slice(0,3).map(n=>`<li><span class="mono">${fmt(n.date)}</span><a href="#news">${n.title}</a></li>`).join('')}</ul></div>`:''}
     <div><h3>沒有合適的孩子？</h3><p style="color:var(--fg-2);margin-top:12px;max-width:28em">登記候補，下一胎出生時我們會第一時間告訴您。可以註明偏好的花色與性別。</p><div style="margin-top:22px"><a class="btn ghost" href="#waitlist">登記候補</a></div></div>
   </div></section>
   <section class="section stone" id="home-contact"><div class="wrap contact">
@@ -891,7 +890,7 @@ views.about = () => `
 
 views.news = () => `
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 公告</div><h1>公告</h1></div></section>
-  <section class="section" style="padding-top:0"><div class="wrap"><div class="news-list">${news.map(n=>`<div class="news-item"><span class="mono">${fmt(n.date)}</span><div><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.body}</p></div></div>`).join('')}</div></div></section>`;
+  <section class="section" style="padding-top:0"><div class="wrap">${news.length?'':'<div class="empty">目前沒有公告。最新消息請看我們的 Instagram。</div>'}<div class="news-list">${news.map(n=>`<div class="news-item"><span class="mono">${fmt(n.date)}</span><div><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.body}</p></div></div>`).join('')}</div></div></section>`;
 
 views.adopt = () => {
   const steps = [['線上詢問','透過 Line 或表單告訴我們您的居住環境與養貓經驗。我們會在一個工作天內回覆。','隨時'],['預約參觀','到貓舍看孩子、看爸媽、看他們生活的地方。每時段只接待一組家庭。','幼貓滿 6 週後'],['確認與訂金','雙方都覺得合適，簽訂領養合約並支付 30% 訂金。','參觀後 3 天內'],['等待離家','孩子完成三劑疫苗、晶片與健檢。我們每週更新照片與體重。','滿 16 週前'],['接貓日','帶著外出籠來接他。我們交給您一整本紀錄與離家禮包。','滿 16 週'],['終身諮詢','接回家後的任何問題都可以問我們，也歡迎加入飼主群組。','之後的每一天']];
@@ -985,6 +984,7 @@ document.getElementById('lightbox').addEventListener('click',e=>{ if(e.target.id
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled', window.scrollY>40),{passive:true});
 // Links that open a view without changing hash (same-hash click): force re-route
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(a && a.getAttribute('href')===location.hash){ e.preventDefault(); route(); } });
+document.querySelectorAll('[data-news-link]').forEach(el => { el.hidden = !news.length; });
 loadData().then(route);
 </script>
 
