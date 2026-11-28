@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4d1uBZKmpFz+a6s6vPjtzQb9UVwiW3fLeeUdoHRqWus='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SLwXLR4DIiUk1QcIWHETqDO0IPL4Vw8cU7eAdsRjH4o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -273,7 +273,7 @@ function viewKittens(){
   ${token ? '' : `<div class="band"><span>目前是檢視模式：可以先修改草稿，要發佈到網站前請先在「設定」貼上金鑰。</span><a href="#" data-tab-link="settings">前往設定</a></div>`}
   ${ls_.length ? ls_.map(l => `
   <section class="litter ${l.published?'':'off'}">
-    <div class="lhead"><div><h2>${esc(parentName(l.dam))} × ${esc(parentName(l.sire))}${l.published?'':'<span class="draft">未上架</span>'}</h2><div class="meta mono">${fmt(l.birth)} 出生 · 預計 ${fmt(l.leave)} 離家 · ${kittensOf(l.id).length} 隻</div></div>
+    <div class="lhead"><div><h2>${l.dam||l.sire ? `${esc(parentName(l.dam))} × ${esc(parentName(l.sire))}` : '找家寶寶（未指定父母）'}${l.published?'':'<span class="draft">未上架</span>'}</h2><div class="meta mono">${l.birth ? `${fmt(l.birth)} 出生 · 預計 ${fmt(l.leave)} 離家 · ` : ''}${kittensOf(l.id).length} 隻</div></div>
       <div class="lacts"><label class="switch"><input type="checkbox" data-pub="${l.id}" ${l.published?'checked':''}><i></i>上架</label><button class="edit" data-edit-litter="${l.id}">編輯這一胎</button></div></div>
     ${kittensOf(l.id).map(k => `
     <div class="row">

@@ -112,6 +112,7 @@ img{max-width:100%}
 .ph.v4{--fur-a:#D6D3D0;--fur-b:#ABA9AA;--fur-c:#7A7679}
 .ph.v5{--fur-a:#DDD5CB;--fur-b:#BBA98F;--fur-c:#8E7B62}
 .ph.muted{filter:saturate(.25) opacity(.8)}
+.ph.photo.muted{filter:none}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
 .ph.photo::after{display:none}
 .hero .ph.photo::after{display:block}
@@ -726,9 +727,10 @@ const weeks = d => Math.floor((TODAY - new Date(d))/(7*864e5));
 const ageText = d => { const w = weeks(d); if (w < 20) return `${w} 週齡`; const m = Math.floor(w/4.345); if (m < 24) return `${m} 個月`; return `${Math.floor(m/12)} 歲`; };
 const ph = (v,cls='',extra='',img=null,alt='') => img ? `<div class="ph photo ${cls}"><img src="img/${img}" alt="${alt}" loading="lazy">${extra}</div>` : `<div class="ph ${v||''} ${cls}">${extra}<svg aria-hidden="true"><use href="#cat"/></svg></div>`;
 const pill = s => `<span class="pill ${s}">${STATUS[s]}</span>`;
-const litterTitle = l => `${cats[l.dam].name} 的孩子`;
-const alt = (x,kind='') => `${x.name}，${x.color}英國短毛貓${kind}`;
-const kcard = k => { const l = litters[k.litter]; return `<a class="kcard" href="#kitten-${k.slug}">${ph(k.v,k.status==='adopted'?'muted':'',pill(k.status),k.img,alt(k,'幼貓'))}<div class="body"><div class="name">${k.name}</div><div class="sub">英國短毛貓 · ${k.color} · ${k.sex}</div><div class="row"><span class="mono">${fmt(l.birth)} 出生</span><span>${k.status==='adopted'?'已到新家':ageText(l.birth)}</span></div></div></a>`; };
+const litterTitle = l => cats[l.dam] ? `${cats[l.dam].name} 的孩子` : '';
+const breedOf = x => x.breed || '英國短毛貓';
+const alt = (x,kind='') => `${x.name}，${x.color}${breedOf(x)}${kind}`;
+const kcard = k => { const l = litters[k.litter]; return `<a class="kcard" href="#kitten-${k.slug}">${ph(k.v,k.status==='adopted'?'muted':'',pill(k.status),k.img,alt(k,'幼貓'))}<div class="body"><div class="name">${k.name}</div><div class="sub">${breedOf(k)} · ${k.color} · ${k.sex}</div>${l.birth?`<div class="row"><span class="mono">${fmt(l.birth)} 出生</span><span>${k.status==='adopted'?'已到新家':ageText(l.birth)}</span></div>`:''}</div></a>`; };
 const secTitle = (h,p,right='') => `<div class="sec-title"><div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div>${right}</div>`;
 
 /* ---------- Views ---------- */
@@ -742,11 +744,11 @@ views.home = () => {
       ${avail ? `<a class="badge" href="#kittens"><i></i>目前有 ${avail} 隻幼貓可預約</a>` : `<a class="badge" href="#waitlist"><i class="off"></i>本季幼貓已全數找到家，可登記候補</a>`}
       <h1>讓每一隻貓，<br>都在被期待中出生</h1>
       <p class="sub">位於新竹竹北的英國短毛貓舍。幼貓完成三劑疫苗與健康檢查，滿 16 週才離家。</p>
-      <div class="acts"><a class="btn lg" href="#kittens">看看本季幼貓</a><a class="btn ghost lg" href="#adopt">了解領養流程</a></div>
+      <div class="acts"><a class="btn lg" href="#kittens">看看找家中的寶寶</a><a class="btn ghost lg" href="#adopt">了解領養流程</a></div>
     </div>
-    <div class="hero-media">${ph('v1','','','hero.jpg','三隻英國短毛貓幼貓坐在鋼琴上')}<div class="float"><b>特定寵物業許可證</b><span>特寵業字第 D1150168 號</span></div></div>
+    <div class="hero-media">${ph('v1','','','hero-kitten.jpg','錡錡貓舍的焦糖藍金英國短毛貓妹妹小冬瓜')}<div class="float"><b>特定寵物業許可證</b><span>特寵業字第 D1150168 號</span></div></div>
   </div></section>
-  <section class="section tight"><div class="wrap">${secTitle('本季幼貓','Luna 與 Atlas 的孩子，2026 年 9 月 14 日出生。','<a class="link" href="#kittens">查看全部幼貓</a>')}
+  <section class="section tight"><div class="wrap">${secTitle('找家中的寶寶','照片與介紹來自貓舍的 Instagram。','<a class="link" href="#kittens">查看全部幼貓</a>')}
     <div class="grid g4">${live.map(kcard).join('')}</div></div></section>
   <section class="section"><div class="wrap">
     <div class="intro"><h2>每一隻貓咪都不是商品，<br>而是值得被珍惜的生命</h2>
@@ -779,10 +781,10 @@ views.kittens = () => {
   const groups = ids.map(id => { const l = litters[id]; const ks = kittens.filter(k=>k.litter===id && (filterStatus==='all'||k.status===filterStatus)); return {l,ks}; }).filter(g=>g.ks.length);
   const anyLive = kittens.some(k=>k.status==='available');
   return `
-  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 幼貓找家</div><h1>幼貓找家</h1><p>每一胎都以母貓的名字分組。可預約的孩子會標示預計離家日，已送養的孩子留在這裡，是我們的實績。</p></div></section>
+  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 幼貓找家</div><h1>幼貓找家</h1><p>可預約的寶寶和已經有家的寶寶都在這裡。照片與介紹來自貓舍的 Instagram。</p></div></section>
   <section><div class="wrap">
     <div class="filters">${['all','available','reserved','adopted'].map(s=>`<button class="chip ${filterStatus===s?'on':''}" data-filter="${s}">${s==='all'?'全部':STATUS[s]}</button>`).join('')}<span class="right">${kittens.filter(k=>k.status==='available').length} 隻可預約</span></div>
-    ${groups.length ? groups.map(({l,ks})=>`<div class="litter"><div class="litter-head"><h3><a href="#cat-${l.dam}">${litterTitle(l)}</a></h3><span class="meta">父 <a href="#cat-${l.sire}" style="color:var(--fg)">${cats[l.sire].name}</a>，${fmt(l.birth)} 出生，${ks.length} 隻</span></div><div class="grid g4">${ks.map(kcard).join('')}</div></div>`).join('') : `<div class="empty">這個狀態目前沒有孩子。</div>`}
+    ${groups.length ? groups.map(({l,ks})=>`<div class="litter">${cats[l.dam]&&cats[l.sire]?`<div class="litter-head"><h3><a href="#cat-${l.dam}">${litterTitle(l)}</a></h3><span class="meta">父 <a href="#cat-${l.sire}" style="color:var(--fg)">${cats[l.sire].name}</a>，${fmt(l.birth)} 出生，${ks.length} 隻</span></div>`:''}<div class="grid g4">${ks.map(kcard).join('')}</div></div>`).join('') : `<div class="empty">這個狀態目前沒有孩子。</div>`}
     <div class="waitband" style="margin-bottom:96px"><div><h3>${anyLive?'沒有找到合適的孩子？':'本季幼貓已全數找到家'}</h3><p>登記候補，下一胎出生時第一時間通知您。</p></div><a class="btn" href="#waitlist">登記候補</a></div>
   </div></section>`;
 };
@@ -794,19 +796,27 @@ views.kitten = slug => {
     : k.status==='reserved' ? `<a class="btn" href="#waitlist">加入候補名單</a><p class="note">${k.name} 已有家庭預訂。若預訂取消或下一胎出生，我們會依候補順序通知。</p>`
     : `<a class="btn ghost" href="#gallery">看送養相簿</a><a class="btn" href="#waitlist">加入候補名單</a><p class="note">${k.name} 已經到新家了。</p>`;
   const checks = [['vaccine','三劑疫苗'],['deworm','體內外驅蟲'],['chip','植入晶片'],['genetic','基因檢測']];
+  const dam = cats[l.dam], sire = cats[l.sire], hasParents = !!(dam && sire);
+  const facts = [['品種',breedOf(k)],['花色',k.color],['性別',k.sex]];
+  if (l.birth) facts.push(['出生日期',`<span class="mono">${fmt(l.birth)}</span>`],['目前',k.status==='adopted'?'已到新家':ageText(l.birth)]);
+  if (l.leave) facts.push(['預計離家日',`<span class="mono">${fmt(l.leave)}</span>`]);
+  const anyCheck = Object.values(k.check||{}).some(Boolean);
+  const igLink = k.ig && k.ig.startsWith('https://www.instagram.com/') ? `<a class="link" href="${k.ig}" target="_blank" rel="noopener" style="justify-self:start">在 Instagram 看更多照片與影片</a>` : '';
+  const others = hasParents ? sibs : kittens.filter(x=>x.slug!==slug && x.status==='available').slice(0,6);
+  const person = (x,label,href) => `<a href="${href}">${ph(x.v,'','',x.img,alt(x))}<div class="who"><span>${label}</span><b>${x.name}</b><span>${x.color}</span></div></a>`;
   return `
   <section class="page-head" style="padding-bottom:0"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / <a href="#kittens">幼貓找家</a> / ${k.name}</div></div></section>
   <section class="wrap detail">
-    <div class="gallery">${ph(k.v,'main '+(k.status==='adopted'?'muted':''),'<span class="credit">示意照片</span>',k.img,alt(k,'幼貓'))}<div class="thumbs">${[k, ...sibs, cats[l.dam]].slice(0,4).map((x,i)=>ph(x.v,i===0?'on':'','',x.img,alt(x))).join('')}${k.video?'<div class="video">影片</div>':ph(cats[l.sire].v,'','',cats[l.sire].img,alt(cats[l.sire]))}</div></div>
+    <div class="gallery">${ph(k.v,'main '+(k.status==='adopted'?'muted':''),'',k.img,alt(k,'幼貓'))}${hasParents?`<div class="thumbs">${[k, ...sibs, dam, sire].slice(0,5).map((x,i)=>ph(x.v,i===0?'on':'','',x.img,alt(x))).join('')}</div>`:''}</div>
     <div class="info">${pill(k.status)}<h1>${k.name}</h1><p class="one">${k.one||'正在新家過得很好。'}</p>
-      <div class="facts"><div><span>品種</span><b>英國短毛貓</b></div><div><span>花色</span><b>${k.color}</b></div><div><span>性別</span><b>${k.sex}</b></div><div><span>出生日期</span><b class="mono">${fmt(l.birth)}</b></div><div><span>目前</span><b>${k.status==='adopted'?'已到新家':ageText(l.birth)}</b></div><div><span>預計離家日</span><b class="mono">${fmt(l.leave)}</b></div></div>
-      <div class="check"><h4>離家前完成項目</h4><ul>${checks.map(([key,label])=>`<li class="${k.check[key]?'done':'todo'}"><i>${k.check[key]?'✓':''}</i>${label}${k.check[key]?'':'（離家前完成）'}</li>`).join('')}</ul></div>
-      <div class="cta">${cta}</div></div>
+      <div class="facts">${facts.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+      ${anyCheck?`<div class="check"><h4>離家前完成項目</h4><ul>${checks.map(([key,label])=>`<li class="${k.check[key]?'done':'todo'}"><i>${k.check[key]?'✓':''}</i>${label}${k.check[key]?'':'（離家前完成）'}</li>`).join('')}</ul></div>`:''}
+      <div class="cta">${cta}${igLink}</div></div>
   </section>
-  <section class="section tight lineage"><div class="wrap">${secTitle('父母與手足')}
-    <div class="grid g3"><a href="#cat-${l.sire}">${ph(cats[l.sire].v,'','',cats[l.sire].img,alt(cats[l.sire]))}<div class="who"><span>父</span><b>${cats[l.sire].name}</b><span>${cats[l.sire].color}</span></div></a><a href="#cat-${l.dam}">${ph(cats[l.dam].v,'','',cats[l.dam].img,alt(cats[l.dam]))}<div class="who"><span>母</span><b>${cats[l.dam].name}</b><span>${cats[l.dam].color}</span></div></a>${sibs.map(s=>`<a href="#kitten-${s.slug}">${ph(s.v,'','',s.img,alt(s,'幼貓'))}<div class="who"><span>手足</span><b>${s.name}</b><span>${STATUS[s.status]} · ${s.color}</span></div></a>`).join('')}</div>
-  </div></section>
-  ${k.status==='available'?`<div class="mobile-cta"><div><div style="font-family:var(--head);font-weight:600">${k.name}</div><div style="font-size:12px;color:var(--fg-3)">${STATUS[k.status]}，${fmt(l.leave)} 可離家</div></div><a class="btn" href="#inquiry" data-kitten="${k.slug}">預約看貓</a></div>`:''}`;
+  ${hasParents || others.length ? `<section class="section tight lineage"><div class="wrap">${secTitle(hasParents?'父母與手足':'其他找家中的寶寶')}
+    <div class="grid g3">${hasParents?person(sire,'父','#cat-'+l.sire)+person(dam,'母','#cat-'+l.dam):''}${others.map(s=>person(s,hasParents?'手足':STATUS[s.status],'#kitten-'+s.slug)).join('')}</div>
+  </div></section>` : ''}
+  ${k.status==='available'?`<div class="mobile-cta"><div><div style="font-family:var(--head);font-weight:600">${k.name}</div><div style="font-size:12px;color:var(--fg-3)">${STATUS[k.status]}${l.leave?`，${fmt(l.leave)} 可離家`:''}</div></div><a class="btn" href="#inquiry" data-kitten="${k.slug}">預約看貓</a></div>`:''}`;
 };
 
 views.cats = () => {
@@ -892,7 +902,7 @@ views.inquiry = (mode='inquiry') => {
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / ${isWait?'登記候補':'預約看貓'}</div><h1>${isWait?'登記候補':'預約看貓'}</h1><p>${isWait?'告訴我們您偏好的花色與性別，下一胎出生時第一時間通知您。':'填好後一個工作天內以 Line 回覆您。只有前三個欄位必填。'}</p></div></section>
   <section class="section" style="padding-top:0"><div class="wrap"><form class="form" id="inqForm" novalidate>
     <fieldset><legend>${isWait?'想等什麼樣的孩子':'想詢問的孩子'}</legend>
-      ${isWait ? `<div class="field"><label>偏好花色</label><div class="radios">${['藍色','藍金漸層','藍白','都可以'].map((c,i)=>`<label><input type="radio" name="color" value="${c}" ${i===3?'checked':''}>${c}</label>`).join('')}</div></div>
+      ${isWait ? `<div class="field"><label>偏好花色</label><div class="radios">${['金漸層','藍金','紫金','都可以'].map((c,i)=>`<label><input type="radio" name="color" value="${c}" ${i===3?'checked':''}>${c}</label>`).join('')}</div></div>
       <div class="field"><label>偏好性別</label><div class="radios">${['女生','男生','都可以'].map((c,i)=>`<label><input type="radio" name="sex" value="${c}" ${i===2?'checked':''}>${c}</label>`).join('')}</div></div>`
       : `<div class="field"><label for="kitten">想詢問的幼貓<em>必填</em></label><select id="kitten" name="kitten"><option value="">請選擇</option>${live.map(k=>`<option value="${k.slug}" ${prefillKitten===k.slug?'selected':''}>${k.name}（${k.color}，${k.sex}）</option>`).join('')}<option value="any">都想看看</option></select></div>`}
     </fieldset>
