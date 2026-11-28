@@ -619,6 +619,15 @@ footer h4{letter-spacing:.02em;font-weight:600}
   .waitband{border-radius:22px}
   footer{border-radius:26px 26px 0 0}
 }
+
+/* Google 評論 */
+.greview{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px 44px}
+.greview .score{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.greview .score b{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.greview .stars{font-size:26px;letter-spacing:.12em;color:#E0A82E}
+.greview h2{font-size:clamp(20px,2.4vw,26px)}
+.greview p{color:var(--fg-2);margin-top:8px;max-width:34em}
+@media (max-width:760px){.greview{padding:26px 22px;border-radius:22px}.greview .score b{font-size:48px}.greview .btn{width:100%}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -713,11 +722,6 @@ const faq = [
   ['費用與訂金',[['幼貓的價格？','依花色與血統不同，我們會在您詢問後以 Line 告知。費用包含晶片、三劑疫苗、驅蟲、基因檢測、血統書與離家禮包。'],['訂金如何支付？','確認預訂後，以匯款支付 30% 訂金，餘款於接貓日支付。目前不提供線上刷卡。']]],
   ['健康保證',[['幼貓離家前做了哪些檢查？','三劑核心疫苗、基礎驅蟲、植入晶片、PKD 與 HCM 基因檢測、以及獸醫師健康檢查。'],['有健康保證嗎？','接貓後 7 天內的傳染病由我們負責，先天性遺傳疾病保證一年。詳細條款會在合約中列明。']]],
   ['接貓之後',[['幼貓幾週可以帶回家？','原則上滿 16 週齡（約四個月），並完成三劑疫苗、健康檢查及相關基因檢測，經獸醫評估健康狀況穩定後，才會安排前往新家。我們不追求提早交付。'],['接回家後有問題可以問你們嗎？','當然。每一個 Qiqi 的孩子都有終身諮詢，我們也會邀請您加入飼主群組。']]],
-];
-const stories = [
-  {q:'第一天晚上她就跳上床睡在我枕頭旁邊，像是本來就住在這裡。',by:'Nori 的家人，2026 年 7 月接貓',v:'v2'},
-  {q:'貓舍交給我們一整本紀錄，疫苗、體重、連什麼時候開始吃乾糧都寫了。',by:'Milo 的家人，2026 年 7 月接貓',v:'v4'},
-  {q:'一年後還是會收到貓舍關心的訊息，這是我們最沒想到的。',by:'Sage 的家人，2025 年 7 月接貓',v:'v3'},
 ];
 
 /* ---------- Helpers ---------- */
@@ -870,8 +874,9 @@ views.about = () => `
     <div class="creds"><div class="cred"><div class="mark">W</div><b>WCF 貓舍註冊</b><span>World Cat Federation，貓舍名 Qiqi</span><span class="mono">2023 年註冊</span></div><div class="cred"><div class="mark">特</div><b>特定寵物業許可證</b><span>特寵業字第 D1150168 號</span><span class="mono">繁殖業</span></div><div class="cred"><div class="mark">醫</div><b>合作獸醫院</b><span>安心動物醫院，定期訪視</span></div><div class="cred"><div class="mark">基</div><b>種貓基因檢測</b><span>PKD、HCM 全數 N/N</span><span class="mono">台大獸醫院</span></div></div></div></section>
   <section class="section" id="faq-section"><div class="wrap">${secTitle('常見問題')}
     <div class="grid g2" style="gap:0 64px">${faq.map(([g,qs])=>`<div class="faq-group"><h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join('')}</div>`).join('')}</div></div></section>
-  <section class="section tight stone"><div class="wrap">${secTitle('飼主的話')}
-    <div class="stories">${stories.map(s=>`<div class="story-card">${ph(s.v,'sq')}<q>${s.q}</q><div class="by">${s.by}</div></div>`).join('')}</div></div></section>
+  <section class="section tight stone"><div class="wrap">
+    <div class="greview"><div><div class="score"><b>5.0</b><span class="stars" role="img" aria-label="5 顆星，滿分 5 顆星">★★★★★</span></div><h2>Google 地圖上 22 則評論，平均 5.0 顆星</h2><p>飼主的心得都留在 Google 地圖上，歡迎直接看他們怎麼說。數字為 2026 年 11 月的紀錄。</p></div>
+      <a class="btn" href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener">在 Google 地圖看評論</a></div></div></section>
   <section class="section" id="gallery-section"><div class="wrap">${secTitle('送養相簿','已經到新家的孩子們，照片由飼主提供。')}
     <div class="wall">${kittens.filter(k=>k.status==='adopted').map(k=>ph(k.v,'sq',`<span class="credit">${k.name}</span>`,k.img,alt(k,'幼貓'))).join('')}</div></div></section>`;
 
