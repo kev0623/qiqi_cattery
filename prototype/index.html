@@ -2,38 +2,38 @@
 <link rel="icon" type="image/png" href="img/favicon.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: one-column editorial site, 1180px content column, 4:5 portrait imagery.
    Hash-routed views render into #app; nav is sticky and shrinks on scroll. */
 :root{
-  --bg:#F3F1EC; --bg-2:#EAE7E0; --card:#FBFAF7;
-  --fg:#1B1A17; --fg-2:#5B574F; --fg-3:#8E8980; --line:#D9D4CA;
-  --accent:#8F7146; --accent-2:#B59A6E; --accent-soft:#EFE6D6;
-  --sage:#6F7F6B; --sage-soft:#E4EAE1; --amber:#A8783A; --amber-soft:#F1E6D1; --mute:#8E8980; --mute-soft:#E8E6E1;
-  --fur-a:#D8CFC2; --fur-b:#B9AE9E; --fur-c:#8C8273;
-  --shadow:0 1px 2px rgba(27,26,23,.06),0 18px 40px -20px rgba(27,26,23,.22);
-  --display:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
-  --head:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
-  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#EFE2CA; --bg-2:#E7D7B9; --card:#FAF4E8;
+  --fg:#2A1F14; --fg-2:#5E4A33; --fg-3:#735D41; --line:#DBC9A9;
+  --accent:#7A5C38; --accent-2:#AF9273; --accent-soft:#F8E6B8; --honey:#F6D387;
+  --sage:#4F6B46; --sage-soft:#DCE3C6; --amber:#8A5A16; --amber-soft:#F8E3B1; --mute:#735D41; --mute-soft:#E2D2B5;
+  --fur-a:#E6D6B9; --fur-b:#CDB796; --fur-c:#AF9273;
+  --shadow:0 1px 2px rgba(42,31,20,.06),0 24px 48px -24px rgba(42,31,20,.32);
+  --display:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --head:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --body:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#161513; --bg-2:#1F1E1A; --card:#201F1B; --fg:#EDE9E1; --fg-2:#B9B3A7; --fg-3:#847E73; --line:#35332D;
-    --accent:#C3A572; --accent-2:#9E8358; --accent-soft:#2B2620;
-    --sage:#9DB097; --sage-soft:#242A22; --amber:#D1A05F; --amber-soft:#2D2619; --mute:#847E73; --mute-soft:#2A2925;
-    --fur-a:#3A362F; --fur-b:#4E4840; --fur-c:#6B6357;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.7); color-scheme:dark;
+  --bg:#1F1810; --bg-2:#281F15; --card:#2E2419; --fg:#EFE2CA; --fg-2:#CDB796; --fg-3:#A08A6C; --line:#43362A;
+  --accent:#F6D387; --accent-2:#AF9273; --accent-soft:#3A2E1D; --honey:#F6D387;
+  --sage:#A9C09B; --sage-soft:#2B3324; --amber:#F6D387; --amber-soft:#3A2E1D; --mute:#A08A6C; --mute-soft:#34291D;
+  --fur-a:#3A2E22; --fur-b:#4E3F2F; --fur-c:#6B573F;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.75); color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#161513; --bg-2:#1F1E1A; --card:#201F1B; --fg:#EDE9E1; --fg-2:#B9B3A7; --fg-3:#847E73; --line:#35332D;
-  --accent:#C3A572; --accent-2:#9E8358; --accent-soft:#2B2620;
-  --sage:#9DB097; --sage-soft:#242A22; --amber:#D1A05F; --amber-soft:#2D2619; --mute:#847E73; --mute-soft:#2A2925;
-  --fur-a:#3A362F; --fur-b:#4E4840; --fur-c:#6B6357;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.7); color-scheme:dark;
+  --bg:#1F1810; --bg-2:#281F15; --card:#2E2419; --fg:#EFE2CA; --fg-2:#CDB796; --fg-3:#A08A6C; --line:#43362A;
+  --accent:#F6D387; --accent-2:#AF9273; --accent-soft:#3A2E1D; --honey:#F6D387;
+  --sage:#A9C09B; --sage-soft:#2B3324; --amber:#F6D387; --amber-soft:#3A2E1D; --mute:#A08A6C; --mute-soft:#34291D;
+  --fur-a:#3A2E22; --fur-b:#4E3F2F; --fur-c:#6B573F;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.75); color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -144,29 +144,6 @@ main{min-height:60vh}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
-/* Hero */
-.hero{position:relative;padding-block:28px 0}
-.hero .ph{aspect-ratio:21/9;border-radius:12px;min-height:360px}
-.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px}
-.hero .copy .inner{max-width:1180px;margin:0 auto;padding:0 56px}
-.hero h1{font-size:clamp(32px,4.6vw,54px);color:#1B1A17;max-width:14em;text-shadow:0 1px 0 rgba(255,255,255,.4)}
-.hero .sub{margin-top:16px;color:#3A3730;font-size:16px;max-width:30em}
-.hero .acts{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.hero .ph::after{background:linear-gradient(180deg,transparent 35%,rgba(243,241,236,.9) 100%),radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.3),transparent 60%)}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .hero .ph::after{background:linear-gradient(180deg,transparent 35%,rgba(22,21,19,.92) 100%)} :root:not([data-theme="light"]) .hero h1{color:var(--fg);text-shadow:none} :root:not([data-theme="light"]) .hero .sub{color:var(--fg-2)} }
-:root[data-theme="dark"] .hero .ph::after{background:linear-gradient(180deg,transparent 35%,rgba(22,21,19,.92) 100%)}
-:root[data-theme="dark"] .hero h1{color:var(--fg);text-shadow:none}
-:root[data-theme="dark"] .hero .sub{color:var(--fg-2)}
-
-/* Story */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.story h2{font-size:34px;line-height:1.35}
-.story .ph{aspect-ratio:4/5}
-.story p{color:var(--fg-2);margin-top:22px;max-width:30em}
-.story .facts{display:flex;gap:32px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
-.story .facts div{font-size:13px;color:var(--fg-3)}
-.story .facts b{display:block;font-family:var(--display);font-size:34px;font-weight:400;color:var(--fg);line-height:1}
-
 /* Kitten cards */
 .kcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
 .kcard:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
@@ -188,13 +165,6 @@ main{min-height:60vh}
 .notice li .mono{color:var(--fg-3);font-size:13px}
 .notice li a{color:var(--fg)}
 .notice li a:hover{color:var(--accent)}
-
-/* Space */
-.space{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.space .ph{aspect-ratio:3/4}
-.space-words{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap}
-.space-words div{font-size:14px;color:var(--fg-2)}
-.space-words b{display:block;font-family:var(--head);font-size:18px;color:var(--fg);font-weight:600}
 
 /* Contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
@@ -462,6 +432,192 @@ footer .legal .wrap{display:flex;justify-content:space-between;gap:12px;padding-
   .check ul{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr}
 }
+
+/* ===== 2026-11 介面改版：奶油底（#EFE2CA）、拿鐵棕（#AF9273）、蜂蜜黃（#F6D387）。
+   浮動膠囊導覽列、左文右圖主視覺、便當格（bento）貓舍介紹、無框圓角照片卡。 ===== */
+body{font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{background:var(--bg)}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.mono{letter-spacing:0}
+.wrap{max-width:1200px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.ph{border-radius:20px}
+
+/* 導覽列 */
+.nav{top:calc(12px + env(safe-area-inset-top,0px));margin-top:12px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px));pointer-events:none}
+.nav .wrap,.nav.scrolled .wrap{pointer-events:auto;max-width:1160px;height:60px;padding:0 10px 0 14px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 12px 32px -22px rgba(42,31,20,.45);transition:box-shadow .3s}
+.nav.scrolled .wrap{box-shadow:0 16px 36px -18px rgba(42,31,20,.55)}
+.brand{font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:50%;display:block}
+.brand small{display:inline;font-size:12.5px;letter-spacing:.01em;font-weight:500;margin:0;color:var(--fg-3)}
+footer .brand{font-size:22px}
+footer .brand small{display:block;margin-top:6px}
+footer .brand{display:block}
+.links{gap:2px;font-size:14.5px;letter-spacing:0}
+.links a{padding:8px 14px;border-radius:999px;border:0;font-weight:500;transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:color-mix(in srgb,var(--accent-2) 24%,transparent);color:var(--fg)}
+.menu nav a{font-weight:700}
+.menu nav a small{letter-spacing:.02em}
+
+/* 按鈕與連結 */
+.btn{height:46px;padding:0 22px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.01em;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px);opacity:1;box-shadow:0 12px 24px -14px rgba(42,31,20,.7)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{border-color:color-mix(in srgb,var(--fg) 24%,transparent)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:none}
+.btn.gold{background:var(--honey);border-color:var(--honey);color:#2A1F14}
+.btn.sm{height:40px;padding:0 18px;font-size:13.5px}
+.btn.lg{height:54px;padding:0 28px;font-size:16px}
+.link{border-bottom:0;padding-bottom:0;font-weight:600;font-size:14.5px;letter-spacing:0;color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);transition:text-decoration-color .2s}
+.link:hover{text-decoration-color:currentColor}
+.pill{font-weight:600;letter-spacing:.02em;padding:5px 12px}
+
+/* 區塊 */
+.section{padding-block:112px}
+.section.tight{padding-block:80px}
+.sec-title{margin-bottom:36px}
+.sec-title h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;font-weight:800}
+.sec-title p{font-size:17px}
+
+/* 主視覺 */
+.hero{position:relative;isolation:isolate;padding-block:64px 48px;overflow:clip}
+.hero::before{content:"";position:absolute;right:-12%;top:-220px;width:min(900px,80vw);aspect-ratio:1;background:radial-gradient(closest-side,color-mix(in srgb,var(--honey) 70%,transparent),transparent);opacity:.75;pointer-events:none;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1.14}
+.hero .sub{margin-top:22px;font-size:clamp(16px,1.5vw,19px);color:var(--fg-2);max-width:25em;line-height:1.75}
+.hero .acts{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:6px 16px 6px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--fg-2);margin-bottom:26px;transition:border-color .2s}
+.badge:hover{border-color:var(--accent-2)}
+.badge i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 22%,transparent)}
+.badge i.off{background:var(--accent-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 22%,transparent)}
+.hero-media{position:relative}
+.hero-media .ph{aspect-ratio:4/5;border-radius:36px;box-shadow:0 48px 80px -44px rgba(42,31,20,.6)}
+.hero .ph.photo::after{display:none}
+.hero-media .float{position:absolute;left:-28px;bottom:40px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:grid;gap:2px;box-shadow:var(--shadow)}
+.hero-media .float b{font-size:13.5px;font-weight:700}
+.hero-media .float span{font-size:12.5px;color:var(--fg-2)}
+
+/* 貓舍介紹：便當格 */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:48px}
+.intro h2{font-size:clamp(28px,3.8vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.22}
+.intro p{color:var(--fg-2);font-size:17px;max-width:32em}
+.intro .link{display:inline-block;margin-top:18px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px;gap:16px;grid-template-areas:"a a b c" "a a d c" "e f f g"}
+.bento .t{border-radius:28px;overflow:hidden;position:relative;padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
+.bento .a{grid-area:a}.bento .b{grid-area:b}.bento .c{grid-area:c}.bento .d{grid-area:d}.bento .e{grid-area:e}.bento .f{grid-area:f}.bento .g{grid-area:g}
+.bento .photo{padding:0;background:var(--bg-2)}
+.bento .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bento .f img{object-position:50% 62%}
+.bento .t b{font-size:84px;font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bento .t span{display:block;font-weight:700;font-size:17px;margin-top:12px}
+.bento .t p{font-size:13.5px;margin-top:6px;line-height:1.6;opacity:.8}
+.bento .honey{background:var(--honey);color:#2A1F14}
+.bento .paper{background:var(--card);border:1px solid var(--line)}
+.bento .ink{background:var(--fg);color:var(--bg)}
+.bento .g{justify-content:space-between;transition:border-color .2s}
+.bento .g:hover{border-color:var(--accent-2)}
+.bento .g span{margin-top:0;font-size:20px}
+.bento .g em{font-style:normal;align-self:flex-start;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13.5px;font-weight:600}
+
+/* 幼貓卡片 */
+.kcard{background:none;border:0;border-radius:0;overflow:visible}
+.kcard:hover{box-shadow:none;transform:none}
+.kcard .ph{border-radius:20px}
+.kcard .ph .pill{top:12px;left:12px;background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 2px 10px -4px rgba(42,31,20,.45)}
+.kcard .body{padding:14px 4px 4px}
+.kcard .name{font-size:18px;font-weight:700}
+.kcard .sub{font-size:14px;color:var(--fg-2)}
+.kcard .row{margin-top:6px;font-size:13.5px;color:var(--fg-3)}
+
+/* 公告與聯絡 */
+.notice{gap:16px}
+.notice>div{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+.notice h3{font-size:22px}
+.notice li:last-child{border-bottom:0;padding-bottom:0}
+.map{border-radius:28px}
+.map .lbl,.map .open{border-radius:999px}
+
+/* 內頁 */
+.page-head{padding-block:72px 44px}
+.page-head h1{font-size:clamp(34px,5vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1.12}
+.page-head p{font-size:18px;max-width:34em}
+.filters{border-bottom:0;padding-block:0 12px;margin-bottom:28px}
+.chip{height:40px;padding:0 18px;font-size:14px;font-weight:500;background:var(--card)}
+.chip.on{background:var(--fg)}
+.litter-head h3{font-size:24px}
+.litter-head h3 a{border-bottom:0}
+.litter-head h3 a:hover{color:var(--accent)}
+.waitband{background:var(--honey);color:#2A1F14;border-radius:28px}
+.waitband h3{font-size:24px}
+.waitband p{color:#5E4A33}
+.waitband .btn{background:#2A1F14;border-color:#2A1F14;color:#EFE2CA}
+.gallery .ph{border-radius:28px}
+.thumbs .ph,.thumbs .video{border-radius:12px}
+.thumbs .ph{border-width:2px}
+.info h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;letter-spacing:-.02em}
+.info .one{font-size:17px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:24px}
+.check li.done i{background:var(--sage);border-color:var(--sage);color:var(--card)}
+.ccard .ph{border-radius:24px}
+.ccard .name{font-size:20px;font-weight:700}
+.cat-hero .ph{border-radius:32px}
+.datacard,.cred,.doc,.success{border-radius:24px}
+.cred .mark{background:var(--honey);border:0;color:#2A1F14;font-weight:700;font-size:16px}
+.offspring a .ph,.wall .ph{border-radius:14px}
+summary{font-weight:600}
+summary::after{font-family:inherit;font-weight:400;color:var(--accent-2)}
+.story-card q{font-weight:500}
+.news-item .tag{background:var(--honey);color:#2A1F14;padding:2px 11px;border-radius:999px;letter-spacing:0;font-weight:600}
+.step .n{background:var(--honey);border:0;color:#2A1F14;font-weight:800}
+.step::before{background:var(--accent-2);opacity:.5}
+
+/* 表單 */
+.form legend{font-size:20px;font-weight:700;border-bottom:0;padding-bottom:4px;margin-bottom:14px}
+.field label{font-size:14px;letter-spacing:0;font-weight:500}
+.field input:not([type=radio]),.field select,.field textarea{height:52px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.field textarea{height:auto;min-height:120px;padding:14px 16px}
+.field input:not([type=radio]):focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--honey) 55%,transparent)}
+.field.invalid input:not([type=radio]),.field.invalid select{border-color:var(--amber)}
+.radios label{background:var(--card);padding:10px 18px;transition:background .2s,border-color .2s}
+.radios label:has(input:checked){border-color:#2A1F14;background:var(--honey);color:#2A1F14}
+.radios label:has(input:checked) input{background:#2A1F14;border-color:#2A1F14;box-shadow:inset 0 0 0 2px var(--honey)}
+.radios label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.copybox{border-radius:999px;padding:6px 6px 6px 18px}
+
+/* 頁尾與浮層 */
+footer{border-radius:36px 36px 0 0;margin-top:64px}
+footer h4{letter-spacing:.02em;font-weight:600}
+.lightbox .box{border-radius:28px}
+.lightbox .doc-ph{border-radius:14px}
+
+@media (max-width:1024px){
+  .hero .wrap{gap:36px}
+  .hero-media .float{left:14px;bottom:14px}
+  .bento{grid-auto-rows:210px}
+  .bento .t b{font-size:64px}
+}
+@media (max-width:760px){
+  .section{padding-block:72px}
+  .section.tight{padding-block:56px}
+  .nav .wrap,.nav.scrolled .wrap{height:54px;padding:0 6px 0 10px}
+  .nav .brand small{display:none}
+  .hero{padding-block:32px 24px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-media .ph{aspect-ratio:4/3;border-radius:26px}
+  .hero .acts .btn{flex:1}
+  .intro{grid-template-columns:1fr;gap:18px;margin-bottom:28px}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(176px,auto);gap:10px;grid-template-areas:"a a" "a a" "b d" "c f" "c f" "e g"}
+  .bento .t{border-radius:22px;padding:18px}
+  .bento .t b{font-size:48px}
+  .bento .t span{font-size:15.5px;margin-top:8px}
+  .bento .t p{font-size:12.5px}
+  .bento .g span{font-size:17px}
+  .bento .f img{object-position:50% 50%}
+  .notice>div{padding:24px;border-radius:22px}
+  .page-head{padding-block:44px 28px}
+  .page-head p{font-size:16.5px}
+  .waitband{border-radius:22px}
+  footer{border-radius:26px 26px 0 0}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -474,7 +630,7 @@ footer .legal .wrap{display:flex;justify-content:space-between;gap:12px;padding-
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#home">QIQI CATTERY<small>錡錡貓舍</small></a>
+    <a class="brand" href="#home"><img src="img/favicon.png?v=2" alt="" width="34" height="34">錡錡貓舍<small>Qiqi Cattery</small></a>
     <nav class="links" id="links">
       <a href="#kittens" data-route="kittens">幼貓找家</a>
       <a href="#cats" data-route="cats">種公種母</a>
@@ -484,14 +640,14 @@ footer .legal .wrap{display:flex;justify-content:space-between;gap:12px;padding-
     </nav>
     <div class="right">
       <button class="theme" data-theme-toggle aria-label="切換日間或夜間模式" title="切換日間或夜間模式"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-      <a class="btn sm nav-cta" href="#inquiry">預約看貓</a>
+      <a class="btn gold sm nav-cta" href="#inquiry">預約看貓</a>
       <button class="burger" id="burger" aria-label="開啟選單"><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <div class="top"><span class="brand">QIQI CATTERY</span><button class="close" id="menuClose">關閉</button></div>
+  <div class="top"><span class="brand">錡錡貓舍</span><button class="close" id="menuClose">關閉</button></div>
   <nav>
     <a href="#kittens">幼貓找家<small>Kittens</small></a>
     <a href="#cats">種公種母<small>Kings and Queens</small></a>
@@ -507,7 +663,7 @@ footer .legal .wrap{display:flex;justify-content:space-between;gap:12px;padding-
 
 <footer>
   <div class="wrap">
-    <div><span class="brand">QIQI CATTERY<small>錡錡貓舍 Meow x Qi Qi cattery</small></span><p>家庭式繁育，每一胎都在家中出生、與人共同生活。參觀採預約制，歡迎先透過 Line 與我們聊聊。</p></div>
+    <div><span class="brand">錡錡貓舍<small>Meow x Qi Qi cattery</small></span><p>位於新竹竹北的英國短毛貓舍。參觀採預約制，歡迎先透過 Line 與我們聊聊。</p></div>
     <div><h4>瀏覽</h4><ul><li><a href="#kittens">幼貓找家</a></li><li><a href="#cats">種公種母</a></li><li><a href="#about">關於我們</a></li><li><a href="#news">公告</a></li></ul></div>
     <div><h4>領養</h4><ul><li><a href="#adopt">領養流程與須知</a></li><li><a href="#faq">常見問題</a></li><li><a href="#inquiry">預約看貓</a></li><li><a href="#waitlist">登記候補</a></li></ul></div>
     <div><h4>聯絡</h4><ul><li>Line 官方帳號 <span class="mono">@252djadk</span></li><li><a href="tel:+886976737264">電話 <span class="mono">0976 737 264</span></a></li><li><a href="https://www.instagram.com/qiqi_2877/" target="_blank" rel="noopener">Instagram <span class="mono">@qiqi_2877</span></a></li><li><a href="https://www.facebook.com/p/%E9%8C%A1%E9%8C%A1%E8%B2%93%E8%88%8D-Meow-x-Qi-Qi-cattery-61591605988475/" target="_blank" rel="noopener">Facebook 錡錡貓舍 Meow x Qi Qi cattery</a></li><li><a href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener">302 新竹縣竹北市中華路 288 號，在 Google 地圖查看</a></li><li>特定寵物業許可證 特寵業字第 D1150168 號</li></ul></div>
@@ -529,13 +685,16 @@ footer .legal .wrap{display:flex;justify-content:space-between;gap:12px;padding-
 
 <script>
 /* ---------- Data ---------- */
-const TODAY = new Date('2026-11-09');
+const TODAY = new Date();
 /* 幼貓與胎的資料由 data/site.json 載入（後台 admin.html 會改寫這個檔）。未上架的胎不顯示。 */
 let cats = {}, litters = {}, kittens = [];
 async function loadData(){
   try {
     const r = await fetch('data/site.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
+    /* 資料一律先轉成純文字再放進頁面：site.json 的任何欄位都不會被當成 HTML 或程式執行。 */
+    const esc = v => String(v).replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
+    const clean = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [esc(k), clean(x)])) : v;
+    const d = clean(await r.json());
     cats = d.cats || {};
     litters = Object.fromEntries(Object.entries(d.litters||{}).filter(([,l])=>l.published));
     kittens = (d.kittens||[]).filter(k=>litters[k.litter]);
@@ -576,24 +735,35 @@ const secTitle = (h,p,right='') => `<div class="sec-title"><div><h2>${h}</h2>${p
 const views = {};
 views.home = () => {
   const live = kittens.filter(k => k.status !== 'adopted').slice(0,4);
+  const avail = kittens.filter(k => k.status === 'available').length;
   return `
-  <section class="hero"><div class="wrap">${ph('v1','wide','',  'hero.jpg','三隻英國短毛貓幼貓坐在鋼琴上')}</div>
-    <div class="copy"><div class="inner"><h1>讓每一隻貓，都在被期待中出生</h1><p class="sub">家庭式繁育的英國短毛貓舍。每一胎都在家中出生、與人共同生活，滿 16 週才離家。</p><div class="acts"><a class="btn" href="#kittens">看看本季幼貓</a><a class="link" href="#adopt">了解領養流程</a></div></div></div>
-  </section>
-  <section class="section"><div class="wrap story">
-    <div><h2>每一隻貓咪都不是商品，而是值得被珍惜的生命</h2><p>錡錡貓舍的高雄總店成立至今 2 年，2026 年起在竹北開設分店，團隊累積 8 年寵物行業資歷。我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心。</p><p>我們不追求提早交付，更不因商業考量而犧牲幼貓的健康與成長需求。幼貓滿 16 週、完成三劑疫苗與健康檢查後，才會前往新家。</p>
-      <div class="facts"><div><b>8</b>年寵物行業資歷</div><div><b>3</b>劑核心疫苗</div><div><b>16</b>週才離家</div></div></div>
-    ${ph('v3','','','shop-reception.jpg','錡錡貓舍店內的櫃檯與招牌牆')}
+  <section class="hero"><div class="wrap">
+    <div class="hero-copy">
+      ${avail ? `<a class="badge" href="#kittens"><i></i>目前有 ${avail} 隻幼貓可預約</a>` : `<a class="badge" href="#waitlist"><i class="off"></i>本季幼貓已全數找到家，可登記候補</a>`}
+      <h1>讓每一隻貓，<br>都在被期待中出生</h1>
+      <p class="sub">位於新竹竹北的英國短毛貓舍。幼貓完成三劑疫苗與健康檢查，滿 16 週才離家。</p>
+      <div class="acts"><a class="btn lg" href="#kittens">看看本季幼貓</a><a class="btn ghost lg" href="#adopt">了解領養流程</a></div>
+    </div>
+    <div class="hero-media">${ph('v1','','','hero.jpg','三隻英國短毛貓幼貓坐在鋼琴上')}<div class="float"><b>特定寵物業許可證</b><span>特寵業字第 D1150168 號</span></div></div>
   </div></section>
   <section class="section tight"><div class="wrap">${secTitle('本季幼貓','Luna 與 Atlas 的孩子，2026 年 9 月 14 日出生。','<a class="link" href="#kittens">查看全部幼貓</a>')}
     <div class="grid g4">${live.map(kcard).join('')}</div></div></section>
-  <section class="section stone"><div class="wrap notice">
+  <section class="section"><div class="wrap">
+    <div class="intro"><h2>每一隻貓咪都不是商品，<br>而是值得被珍惜的生命</h2>
+      <div><p>我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心。不追求提早交付，更不因商業考量而犧牲幼貓的健康與成長需求。</p><a class="link" href="#about">認識我們的理念</a></div></div>
+    <div class="bento">
+      <div class="t photo a"><img src="img/shop-reception.jpg" alt="錡錡貓舍店內的櫃檯與招牌牆" loading="lazy"></div>
+      <div class="t honey b"><b>16</b><span>週才離家</span><p>經獸醫評估健康狀況穩定後，才安排前往新家</p></div>
+      <div class="t photo c"><img src="img/shop-playroom.jpg" alt="錡錡貓舍的活動區，中央是樹造型貓跳台" loading="lazy"></div>
+      <div class="t paper d"><b>3</b><span>劑核心疫苗</span><p>另完成基礎驅蟲與相關基因檢測</p></div>
+      <div class="t ink e"><b>8</b><span>年寵物行業資歷</span><p>高雄總店成立 2 年，2026 年起在竹北開設分店</p></div>
+      <div class="t photo f"><img src="img/shop-cabins.jpg" alt="錡錡貓舍店內的貓屋與貓咪" loading="lazy"></div>
+      <a class="t paper g" href="#inquiry"><div><span>參觀採預約制</span><p>每個時段只接待一組家庭</p></div><em>預約看貓</em></a>
+    </div>
+  </div></section>
+  <section class="section tight" style="padding-top:0"><div class="wrap notice">
     <div><h3>最新公告</h3><ul>${news.slice(0,3).map(n=>`<li><span class="mono">${fmt(n.date)}</span><a href="#news">${n.title}</a></li>`).join('')}</ul></div>
     <div><h3>沒有合適的孩子？</h3><p style="color:var(--fg-2);margin-top:12px;max-width:28em">登記候補，下一胎出生時我們會第一時間告訴您。可以註明偏好的花色與性別。</p><div style="margin-top:22px"><a class="btn ghost" href="#waitlist">登記候補</a></div></div>
-  </div></section>
-  <section class="section"><div class="wrap">${secTitle('貓舍環境','獨立產房、恆溫 24 到 26 度、每日消毒。幼貓滿 4 週後搬到客廳與全家一起生活。')}
-    <div class="space">${ph('v1','','','shop-playroom.jpg','錡錡貓舍的活動區，中央是樹造型貓跳台')}${ph('v2','','','shop-cabins.jpg','錡錡貓舍店內的貓屋與貓咪')}</div>
-    <div class="space-words"><div><b>恆溫</b>24 到 26 度，濕度 50% 上下</div><div><b>獨立產房</b>母貓生產前兩週入住</div><div><b>每日消毒</b>食器、砂盆與地面</div></div>
   </div></section>
   <section class="section stone" id="home-contact"><div class="wrap contact">
     <div><h2 style="font-size:30px">聯絡與參觀</h2><p style="color:var(--fg-2);margin-top:14px;max-width:30em">參觀採預約制，每個時段只接待一組家庭。最快的方式是加 Line 跟我們聊聊，或填寫預約表單。</p>
@@ -753,7 +923,7 @@ function route(){
   else if (h.startsWith('cat-')) { html = views.cat(h.slice(4)); key='cats'; }
   else if (h==='faq') { html = views.about(); key='about'; scrollTo='faq-section'; }
   else if (h==='gallery') { html = views.about(); key='about'; scrollTo='gallery-section'; }
-  else if (views[h]) { html = views[h](); }
+  else if (Object.hasOwn(views, h) && !['kitten','cat','notfound'].includes(h)) { html = views[h](); }
   else html = views.notfound();
   app.innerHTML = `<div class="view">${html}</div>`;
   document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on', a.dataset.route===key));
@@ -765,8 +935,8 @@ function route(){
 function bind(){
   document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{ filterStatus=b.dataset.filter; route(); }));
   document.querySelectorAll('[data-kitten]').forEach(a=>a.addEventListener('click',()=>{ prefillKitten=a.dataset.kitten; submitted=null; }));
-  document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{ const [slug,i]=b.dataset.doc.split(':'); const d=cats[slug].docs[+i];
-    document.getElementById('lbTitle').textContent=`${cats[slug].name} 的${d[0]}`; document.getElementById('lbMeta1').textContent=d[1]; document.getElementById('lbMeta2').textContent=d[2];
+  document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{ const [slug,i]=b.dataset.doc.split(':'); const d=cats[slug]?.docs?.[+i];
+    if(!d) return; document.getElementById('lbTitle').innerHTML=`${cats[slug].name} 的${d[0]}`; document.getElementById('lbMeta1').innerHTML=d[1]; document.getElementById('lbMeta2').innerHTML=d[2];
     document.getElementById('lightbox').classList.add('open'); }));
   const f = document.getElementById('inqForm');
   if (f) f.addEventListener('submit', e=>{ e.preventDefault(); let ok=true;

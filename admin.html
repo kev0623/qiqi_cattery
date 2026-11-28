@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4d1uBZKmpFz+a6s6vPjtzQb9UVwiW3fLeeUdoHRqWus='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>錡錡貓舍 後台</title>
 <link rel="icon" type="image/png" href="img/favicon.png?v=2">
@@ -10,37 +13,40 @@
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Noto+Serif+TC:wght@600&family=Noto+Sans+TC:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 /* 後台：沿用前台 token，但密度較高（字級 14px、列高 44px）。手機單欄，狀態按鈕換到第二行。 */
 :root{
-  --bg:#F3F1EC; --bg-2:#EAE7E0; --card:#FBFAF7;
-  --fg:#1B1A17; --fg-2:#5B574F; --fg-3:#8E8980; --line:#D9D4CA;
-  --accent:#8F7146; --accent-soft:#EFE6D6;
-  --sage:#6F7F6B; --sage-soft:#E4EAE1; --amber:#A8783A; --amber-soft:#F1E6D1; --mute:#8E8980; --mute-soft:#E8E6E1;
-  --danger:#9B4A3C; --danger-soft:#F3E3DF;
-  --shadow:0 1px 2px rgba(27,26,23,.06),0 18px 40px -20px rgba(27,26,23,.22);
-  --display:"Cormorant Garamond","Noto Serif TC",Georgia,serif;
-  --head:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
-  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#EFE2CA; --bg-2:#E7D7B9; --card:#FAF4E8;
+  --fg:#2A1F14; --fg-2:#5E4A33; --fg-3:#735D41; --line:#DBC9A9;
+  --accent:#7A5C38; --accent-2:#AF9273; --accent-soft:#F8E6B8; --honey:#F6D387;
+  --sage:#4F6B46; --sage-soft:#DCE3C6; --amber:#8A5A16; --amber-soft:#F8E3B1; --mute:#735D41; --mute-soft:#E2D2B5;
+  --fur-a:#E6D6B9; --fur-b:#CDB796; --fur-c:#AF9273;
+  --shadow:0 1px 2px rgba(42,31,20,.06),0 24px 48px -24px rgba(42,31,20,.32);
+  --danger:#9B4A3C; --danger-soft:#F3DCD2;
+  --display:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --head:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --body:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#161513; --bg-2:#1F1E1A; --card:#201F1B; --fg:#EDE9E1; --fg-2:#B9B3A7; --fg-3:#847E73; --line:#35332D;
-    --accent:#C3A572; --accent-soft:#2B2620;
-    --sage:#9DB097; --sage-soft:#242A22; --amber:#D1A05F; --amber-soft:#2D2619; --mute:#847E73; --mute-soft:#2A2925;
-    --danger:#D28A7C; --danger-soft:#302220;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.7); color-scheme:dark;
+  --bg:#1F1810; --bg-2:#281F15; --card:#2E2419; --fg:#EFE2CA; --fg-2:#CDB796; --fg-3:#A08A6C; --line:#43362A;
+  --accent:#F6D387; --accent-2:#AF9273; --accent-soft:#3A2E1D; --honey:#F6D387;
+  --sage:#A9C09B; --sage-soft:#2B3324; --amber:#F6D387; --amber-soft:#3A2E1D; --mute:#A08A6C; --mute-soft:#34291D;
+  --fur-a:#3A2E22; --fur-b:#4E3F2F; --fur-c:#6B573F;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.75); color-scheme:dark;
+  --danger:#E39A8A; --danger-soft:#3A241E;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#161513; --bg-2:#1F1E1A; --card:#201F1B; --fg:#EDE9E1; --fg-2:#B9B3A7; --fg-3:#847E73; --line:#35332D;
-  --accent:#C3A572; --accent-soft:#2B2620;
-  --sage:#9DB097; --sage-soft:#242A22; --amber:#D1A05F; --amber-soft:#2D2619; --mute:#847E73; --mute-soft:#2A2925;
-  --danger:#D28A7C; --danger-soft:#302220;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.7); color-scheme:dark;
+  --bg:#1F1810; --bg-2:#281F15; --card:#2E2419; --fg:#EFE2CA; --fg-2:#CDB796; --fg-3:#A08A6C; --line:#43362A;
+  --accent:#F6D387; --accent-2:#AF9273; --accent-soft:#3A2E1D; --honey:#F6D387;
+  --sage:#A9C09B; --sage-soft:#2B3324; --amber:#F6D387; --amber-soft:#3A2E1D; --mute:#A08A6C; --mute-soft:#34291D;
+  --fur-a:#3A2E22; --fur-b:#4E3F2F; --fur-c:#6B573F;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.75); color-scheme:dark;
+  --danger:#E39A8A; --danger-soft:#3A241E;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.6;padding-bottom:120px}
@@ -216,6 +222,8 @@ let tab = 'kittens', busy = false;
 
 /* ---------- GitHub ---------- */
 const ON_SITE = location.hostname.endsWith('github.io');
+/* 正式網址不允許被別的網站用 iframe 內嵌，避免誘導點擊。 */
+if (ON_SITE && window.top !== window.self) { document.documentElement.hidden = true; throw new Error('後台不可被內嵌'); }
 async function gh(path, opts={}) {
   let r;
   try { r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { ...opts, headers: { Accept:'application/vnd.github+json', Authorization:`Bearer ${token}`, 'X-GitHub-Api-Version':'2022-11-28', ...(opts.headers||{}) } }); }
@@ -226,7 +234,7 @@ async function gh(path, opts={}) {
 async function fetchRemote() {
   if (token) {
     try { const j = await gh(`contents/${DATA_PATH}?ref=${BRANCH}&t=${Date.now()}`); sha = j.sha; return JSON.parse(b64ToUtf8(j.content)); }
-    catch(e) { toast(e.message, true); if (e.status===401) { token=''; ls.del('qiqi-admin-token'); } }
+    catch(e) { toast(esc(e.message), true); if (e.status===401) { token=''; ls.del('qiqi-admin-token'); } }
   }
   const r = await fetch(`data/site.json?t=${Date.now()}`, {cache:'no-store'}); if (!r.ok) throw new Error('讀不到網站資料');
   sha = null; return r.json();
@@ -269,7 +277,7 @@ function viewKittens(){
       <div class="lacts"><label class="switch"><input type="checkbox" data-pub="${l.id}" ${l.published?'checked':''}><i></i>上架</label><button class="edit" data-edit-litter="${l.id}">編輯這一胎</button></div></div>
     ${kittensOf(l.id).map(k => `
     <div class="row">
-      <div class="thumb ${k.status==='adopted'?'muted':''}">${imgSrc(k) ? `<img src="${imgSrc(k)}" alt="">` : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11c0-3 1-6 1-6l4 3h4l4-3s1 3 1 6c0 5-3 8-7 8s-7-3-7-8Z"/></svg>'}</div>
+      <div class="thumb ${k.status==='adopted'?'muted':''}">${imgSrc(k) ? `<img src="${esc(imgSrc(k))}" alt="">` : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11c0-3 1-6 1-6l4 3h4l4-3s1 3 1 6c0 5-3 8-7 8s-7-3-7-8Z"/></svg>'}</div>
       <button class="info" data-edit-kitten="${esc(k.slug)}"><b>${esc(k.name)}</b><span>${esc(k.sex)} · ${esc(k.color)}</span></button>
       <div class="seg">${Object.keys(STATUS).map(s=>`<button class="${k.status===s?'on '+s:''}" data-status="${esc(k.slug)}:${s}">${STATUS[s]}</button>`).join('')}</div>
     </div>`).join('')}
@@ -279,7 +287,7 @@ function viewKittens(){
 function viewCats(){
   const group = role => { const list = catsOf(role); return `
   <section class="litter"><div class="lhead"><div><h2>${ROLE[role]}<span class="note" style="margin-left:8px;font-family:var(--body);font-size:12px">${role==='king'?'Kings':'Queens'}</span></h2><div class="meta">${list.length} 隻</div></div></div>
-    ${list.length ? list.map(c => `<div class="row"><div class="thumb">${imgSrc(c) ? `<img src="${imgSrc(c)}" alt="">` : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11c0-3 1-6 1-6l4 3h4l4-3s1 3 1 6c0 5-3 8-7 8s-7-3-7-8Z"/></svg>'}</div>
+    ${list.length ? list.map(c => `<div class="row"><div class="thumb">${imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11c0-3 1-6 1-6l4 3h4l4-3s1 3 1 6c0 5-3 8-7 8s-7-3-7-8Z"/></svg>'}</div>
       <button class="info" data-edit-cat="${esc(c.slug)}"><b>${esc(c.name)}</b><span>${esc(c.reg||'未填登錄名')} · ${esc(c.color)} · ${esc((c.birth||'').slice(0,4))} 年生</span></button>
       <span class="note mono">${litterCount(c.slug)} 胎</span></div>`).join('') : `<div class="empty" style="margin:12px">還沒有${ROLE[role]}。</div>`}
     <button class="addk" data-add-cat="${role}">＋ 新增${ROLE[role]}</button></section>`; };
@@ -336,7 +344,7 @@ function kittenForm(litterId, slug){
   const k = slug ? draft.kittens.find(x=>x.slug===slug) : { name:'', sex:'女生', color:'', status:'available', one:'', check:{vaccine:0,deworm:0,chip:0,genetic:0}, img:null };
   let photo = null; // 新選的照片 dataURL
   openSheet(slug ? `編輯 ${k.name}` : '新增幼貓', `
-    <div class="field"><label>照片</label><div class="photo"><div class="pv" id="fPv">${imgSrc(k) ? `<img src="${imgSrc(k)}" alt="">` : '尚無照片'}</div><div><input id="fPhoto" type="file" accept="image/*"><span class="hint">會自動縮到 1000px 並壓縮。</span></div></div></div>
+    <div class="field"><label>照片</label><div class="photo"><div class="pv" id="fPv">${imgSrc(k) ? `<img src="${esc(imgSrc(k))}" alt="">` : '尚無照片'}</div><div><input id="fPhoto" type="file" accept="image/*"><span class="hint">會自動縮到 1000px 並壓縮。</span></div></div></div>
     <div class="field" id="fNameField"><label>名字<em>必填</em></label><input id="fName" value="${esc(k.name)}" placeholder="例：Hazel"></div>
     <div class="two"><div class="field"><label>性別</label><div class="choices" id="fSex">${['女生','男生'].map(s=>`<button type="button" class="${k.sex===s?'on':''}" data-v="${s}">${s}</button>`).join('')}</div></div>
     <div class="field"><label>花色</label><input id="fColor" list="colorList" value="${esc(k.color)}" placeholder="例：藍色"><datalist id="colorList">${COLORS.map(c=>`<option value="${c}">`).join('')}</datalist></div></div>
@@ -366,7 +374,7 @@ function catForm(role, slug){
   const rows = (id, list, ph) => `<div class="rows3" id="${id}">${list.map(r=>rowHtml(r, ph)).join('')}</div><button type="button" class="addrow" data-addrow="${id}">＋ 新增一列</button>`;
   const rowHtml = (r, ph) => `<div class="r3"><input value="${esc(r[0])}" placeholder="${ph[0]}"><input value="${esc(r[1])}" placeholder="${ph[1]}"><input value="${esc(r[2])}" placeholder="${ph[2]}"><button type="button" class="rm" aria-label="移除">×</button></div>`;
   openSheet(slug ? `編輯 ${c.name}` : `新增${ROLE[role]}`, `
-    <div class="field"><label>照片</label><div class="photo"><div class="pv" id="fPv">${imgSrc(c) ? `<img src="${imgSrc(c)}" alt="">` : '尚無照片'}</div><div><input id="fPhoto" type="file" accept="image/*"><span class="hint">會自動縮到 1000px 並壓縮。</span></div></div></div>
+    <div class="field"><label>照片</label><div class="photo"><div class="pv" id="fPv">${imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : '尚無照片'}</div><div><input id="fPhoto" type="file" accept="image/*"><span class="hint">會自動縮到 1000px 並壓縮。</span></div></div></div>
     <div class="two"><div class="field" id="fNameField"><label>名字<em>必填</em></label><input id="fName" value="${esc(c.name)}" placeholder="例：Atlas"></div>
     <div class="field"><label>身分</label><div class="choices" id="fRole">${Object.keys(ROLE).map(r=>`<button type="button" class="${c.role===r?'on':''}" data-v="${r}">${ROLE[r]}</button>`).join('')}</div></div></div>
     <div class="field"><label>登錄名</label><input id="fReg" value="${esc(c.reg||'')}" placeholder="例：Qiqi Atlas of Zhubei"></div>
@@ -425,7 +433,7 @@ async function publish(){
     catch(e) { if (e.status===409 || e.status===422) { const j = await gh(`contents/${DATA_PATH}?ref=${BRANCH}`); res = await putFile(DATA_PATH, body, msg, j.sha); } else throw e; }
     sha = res.content.sha; base = clone(draft); base.updated = new Date().toISOString(); draft = clone(base); log = []; images = {}; ls.del('qiqi-admin-draft');
     render(); toast(`已發佈。約一分鐘後生效，<a href="${SITE_URL}#kittens" target="_blank" rel="noopener">打開網站看看</a>。`, false, 9000);
-  } catch(e) { toast('發佈失敗：' + e.message, true, 7000); }
+  } catch(e) { toast('發佈失敗：' + esc(e.message), true, 7000); }
   finally { busy = false; const b = document.getElementById('publish'); if (b) { b.disabled = false; b.textContent = '發佈到網站'; } }
 }
 
@@ -458,7 +466,7 @@ async function boot(fresh=false){
     if (saved && saved.draft && saved.log?.length) { draft = saved.draft; log = saved.log; images = saved.images || {}; toast('已還原上次未發佈的草稿。'); }
     else { draft = clone(base); log = []; images = {}; ls.del('qiqi-admin-draft'); }
     render();
-  } catch(e) { app.innerHTML = `<div class="empty" style="margin-top:24px">${esc(e.message)}<br><button class="btn ghost" style="margin-top:14px" onclick="location.reload()">重試</button></div>`; }
+  } catch(e) { app.innerHTML = `<div class="empty" style="margin-top:24px">${esc(e.message)}<br><button class="btn ghost" style="margin-top:14px" data-reload>重試</button></div>`; app.querySelector('[data-reload]').addEventListener('click', () => location.reload()); }
 }
 try { const saved = localStorage.getItem('qiqi-theme'); if (saved==='dark'||saved==='light') document.documentElement.dataset.theme = saved; } catch(e){}
 boot();
