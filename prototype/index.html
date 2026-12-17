@@ -896,7 +896,7 @@ views.kitten = slug => {
 views.cats = () => {
   const g = role => Object.values(cats).filter(c=>c.role===role).map(c=>`<a class="ccard" href="#cat-${c.slug}">${ph(c.v,'','',c.img,alt(c))}<div class="name">${c.name}</div><div class="sub">英國短毛貓 · ${c.color} · ${c.birth.slice(0,4)} 年生</div></a>`).join('');
   return `
-  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 種公種母</div><h1>種公種母</h1><p>所有種貓都通過 PKD 與 HCM 基因檢測，血統書與報告原件可在各自頁面查看。</p></div></section>
+  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 種公種母</div><h1>種公種母</h1><p>所有種貓都做過多囊腎遺傳基因檢測，血統書與報告原件可在各自頁面查看。</p></div></section>
   <section><div class="wrap">
     <div class="cat-group"><h2>種公<small>Kings</small></h2><div class="grid g3">${g('king')}</div></div>
     <div class="cat-group"><h2>種母<small>Queens</small></h2><div class="grid g3">${g('queen')}</div></div>

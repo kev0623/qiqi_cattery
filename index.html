@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EefWvq/WFVOYUniv8eL4d/BCyLr8UGZohETy7n1QhJM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://www.instagram.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jgq4YdNk5TikgjWHOBQqfWkuhqQqwEr5b4XbPxDycKI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://www.instagram.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>錡錡貓舍｜新竹竹北英國短毛貓舍</title>
@@ -906,7 +906,7 @@ views.kitten = slug => {
 views.cats = () => {
   const g = role => Object.values(cats).filter(c=>c.role===role).map(c=>`<a class="ccard" href="#cat-${c.slug}">${ph(c.v,'','',c.img,alt(c))}<div class="name">${c.name}</div><div class="sub">英國短毛貓 · ${c.color} · ${c.birth.slice(0,4)} 年生</div></a>`).join('');
   return `
-  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 種公種母</div><h1>種公種母</h1><p>所有種貓都通過 PKD 與 HCM 基因檢測，血統書與報告原件可在各自頁面查看。</p></div></section>
+  <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 種公種母</div><h1>種公種母</h1><p>所有種貓都做過多囊腎遺傳基因檢測，血統書與報告原件可在各自頁面查看。</p></div></section>
   <section><div class="wrap">
     <div class="cat-group"><h2>種公<small>Kings</small></h2><div class="grid g3">${g('king')}</div></div>
     <div class="cat-group"><h2>種母<small>Queens</small></h2><div class="grid g3">${g('queen')}</div></div>
