@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SLwXLR4DIiUk1QcIWHETqDO0IPL4Vw8cU7eAdsRjH4o='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IUEW17pf4aK1iV4L2eYh7Pa+ikgq2VWOBVOM2yZHRJI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -64,7 +64,8 @@ img{max-width:100%;display:block}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
 .brand{font-family:var(--display);font-size:20px;letter-spacing:.14em;font-weight:500;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .brand small{font-family:var(--body);font-size:10px;letter-spacing:.3em;color:var(--accent);font-weight:500}
-.tabs{display:flex;gap:4px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{height:36px;padding:0 14px;border-radius:999px;color:var(--fg-2)}
 .tabs button.on{background:var(--fg);color:var(--bg)}
 
@@ -114,7 +115,9 @@ img{max-width:100%;display:block}
   .row{grid-template-columns:44px 1fr}
   .row .seg{grid-column:1/-1;justify-self:start;margin-bottom:4px}
   .head{flex-direction:column;align-items:flex-start}
-  .tabs button{padding:0 11px}
+  .tabs button{padding:0 11px;white-space:nowrap}
+  .top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;gap:6px}
+  .tabs{width:100%}
 }
 
 /* 開關 */
@@ -180,6 +183,19 @@ img{max-width:100%;display:block}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;margin-top:10px}
 .kv span{color:var(--fg-3)}
 
+/* 內容清單（公告、常見問題、領養流程、團隊、證照） */
+.row.plain{grid-template-columns:1fr auto}
+.row .info span.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.move{display:flex;gap:2px}
+.move button{width:32px;height:32px;border-radius:4px;color:var(--fg-3);font-size:14px}
+.move button:hover:not(:disabled){background:var(--bg-2);color:var(--fg)}
+.move button:disabled{opacity:.3;cursor:default}
+.lhead p.note{margin-top:2px}
+.form-card .field:last-of-type{margin-bottom:0}
+.form-card textarea.tall{min-height:360px;font-size:14px;line-height:1.7}
+.form-card .acts{justify-content:flex-start}
+@media (max-width:640px){ .row.plain{grid-template-columns:1fr auto} .row.plain .move{grid-column:auto;margin:0} }
+
 /* 提示 */
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px 18px;border-radius:10px;font-size:13.5px;max-width:min(92vw,520px);text-align:center}
 .toast a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -188,7 +204,7 @@ img{max-width:100%;display:block}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><span>QIQI</span><small>ADMIN</small></a>
-  <nav class="tabs" id="tabs"><button data-tab="kittens" class="on">幼貓管理</button><button data-tab="cats">種貓管理</button><button data-tab="settings">設定</button></nav>
+  <nav class="tabs" id="tabs"><button data-tab="kittens" class="on">幼貓管理</button><button data-tab="cats">種貓管理</button><button data-tab="news">公告</button><button data-tab="content">網站內容</button><button data-tab="info">店家資訊</button><button data-tab="settings">設定</button></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty" style="margin-top:24px">載入中…</div></main>
 <div class="bar" id="bar" hidden><div class="wrap"><div class="txt" id="barTxt"></div><div class="acts"><button class="btn ghost" id="discard">捨棄</button><button class="btn gold" id="publish">發佈到網站</button></div></div></div>
@@ -260,7 +276,7 @@ function nextLitterId(birth){ const y = birth.slice(0,4); for (const c of 'ABCDE
 const app = document.getElementById('app');
 function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
-  app.innerHTML = tab==='settings' ? viewSettings() : tab==='cats' ? viewCats() : viewKittens();
+  app.innerHTML = ({ settings:viewSettings, cats:viewCats, news:viewNews, content:viewContent, info:viewInfo }[tab] || viewKittens)();
   const bar = document.getElementById('bar'); bar.hidden = !log.length;
   if (log.length) document.getElementById('barTxt').innerHTML = `有 ${log.length} 項未發佈的變更<small>${esc(log[log.length-1])}</small>`;
   bind();
@@ -297,6 +313,93 @@ function viewCats(){
 }
 const litterCount = slug => Object.values(draft.litters).filter(l=>l.dam===slug||l.sire===slug).length;
 
+/* ---------- 內容清單：公告、常見問題、領養流程、團隊、證照共用同一套編輯方式 ---------- */
+const LISTS = {
+  news:  { path:'news', name:'公告', label:x=>x.title, sub:x=>`${fmt(x.date)} · ${x.tag||'公告'}`, sort:(a,b)=>String(b.date).localeCompare(String(a.date)),
+           fields:[{k:'date',label:'日期',type:'date',req:1},{k:'tag',label:'分類',ph:'例：新生兒、休假、活動',hint:'沒填會顯示「公告」。'},{k:'title',label:'標題',req:1,ph:'例：12 月 24 日到 26 日公休'},{k:'body',label:'內文',type:'textarea',ph:'可以換行。'}] },
+  faq:   { path:'faq', name:'常見問題', label:x=>x.q, sub:x=>x.group,
+           fields:[{k:'group',label:'分類',req:1,ph:'例：預約與參觀',suggest:()=>[...new Set(draft.faq.map(x=>x.group))],hint:'同分類的問題會排在一起，分類順序依第一題出現的位置。'},{k:'q',label:'問題',req:1},{k:'a',label:'回答',type:'textarea',req:1}] },
+  steps: { path:'adopt.steps', name:'領養步驟', label:(x,i)=>`${i+1}. ${x.title}`, sub:x=>x.when||'',
+           fields:[{k:'title',label:'步驟名稱',req:1,ph:'例：預約參觀'},{k:'body',label:'說明',type:'textarea'},{k:'when',label:'時間點',ph:'例：幼貓滿 6 週後'}] },
+  notes: { path:'adopt.notes', name:'領養須知', label:x=>x.q, sub:x=>x.a,
+           fields:[{k:'q',label:'標題',req:1,ph:'例：健康保證'},{k:'a',label:'內容',type:'textarea',req:1}] },
+  team:  { path:'about.team', name:'團隊成員', label:x=>x.name, sub:x=>x.role||'',
+           fields:[{k:'name',label:'名字',req:1},{k:'role',label:'職稱',ph:'例：貓舍主人'},{k:'bio',label:'介紹',type:'textarea'}] },
+  creds: { path:'about.creds', name:'證照與資格', label:x=>x.title, sub:x=>[x.desc,x.note].filter(Boolean).join(' · '),
+           fields:[{k:'mark',label:'圖示字',ph:'一個字，例：特',hint:'顯示在左上角的圓形裡，建議一個字。'},{k:'title',label:'名稱',req:1,ph:'例：特定寵物業許可證'},{k:'desc',label:'說明',ph:'例：特寵業字第 D1150168 號'},{k:'note',label:'補充',ph:'例：繁殖業'}] },
+};
+const getList = key => LISTS[key].path.split('.').reduce((o,k)=>o[k], draft);
+function listSection(key, desc){
+  const L = LISTS[key], list = getList(key);
+  const order = L.sort ? list.map((x,i)=>i).sort((a,b)=>L.sort(list[a],list[b])) : list.map((x,i)=>i);
+  return `<section class="litter"><div class="lhead"><div><h2>${L.name}</h2><p class="note">${desc} · 共 ${list.length} 筆</p></div></div>
+    ${list.length ? order.map((i,pos) => `<div class="row plain"><button class="info" data-edit-item="${key}:${i}"><b>${esc(L.label(list[i],i))}</b><span class="clip">${esc(L.sub(list[i],i))}</span></button>
+      ${L.sort ? '' : `<div class="move"><button data-move="${key}:${i}:-1" ${pos===0?'disabled':''} aria-label="往上移">↑</button><button data-move="${key}:${i}:1" ${pos===list.length-1?'disabled':''} aria-label="往下移">↓</button></div>`}</div>`).join('') : `<div class="empty" style="margin:12px">還沒有${L.name}，網站上這一區會先隱藏。</div>`}
+    <button class="addk" data-add-item="${key}">＋ 新增${L.name}</button></section>`;
+}
+function itemForm(key, idx){
+  const L = LISTS[key], list = getList(key), isNew = idx==null;
+  const x = isNew ? Object.fromEntries(L.fields.map(f=>[f.k, f.type==='date' ? new Date().toISOString().slice(0,10) : ''])) : list[idx];
+  openSheet(isNew ? `新增${L.name}` : `編輯${L.name}`, L.fields.map(f => `<div class="field" data-f="${f.k}"><label>${f.label}${f.req?'<em>必填</em>':''}</label>${
+      f.type==='textarea' ? `<textarea placeholder="${esc(f.ph||'')}">${esc(x[f.k])}</textarea>`
+      : `<input ${f.type==='date'?'type="date"':''} value="${esc(x[f.k])}" placeholder="${esc(f.ph||'')}" ${f.suggest?`list="sg-${f.k}"`:''}>${f.suggest?`<datalist id="sg-${f.k}">${f.suggest().map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`:''}`
+    }${f.hint?`<span class="hint">${f.hint}</span>`:''}</div>`).join('') +
+    `<div class="pacts"><button class="btn full" id="fSave">${isNew?'新增':'儲存'}</button>${isNew?'':`<button class="btn danger full" id="fDel">刪除這一筆</button>`}</div>`,
+  el => {
+    el.querySelectorAll('.field input,.field textarea').forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('invalid')));
+    el.querySelector('#fSave').addEventListener('click', () => {
+      const v = Object.fromEntries(L.fields.map(f => [f.k, el.querySelector(`[data-f="${f.k}"] input, [data-f="${f.k}"] textarea`).value.trim()]));
+      const bad = L.fields.find(f => f.req && !v[f.k]);
+      if (bad) { const fe = el.querySelector(`[data-f="${bad.k}"]`); fe.classList.add('invalid'); fe.querySelector('input,textarea').focus(); toast(`請填寫${bad.label}`, true); return; }
+      if (isNew) { list.push(v); closeSheet(); change(`新增${L.name}：${L.label(v, list.length-1)}`); }
+      else { Object.assign(x, v); closeSheet(); change(`修改${L.name}：${L.label(v, idx)}`); }
+    });
+    armDelete(el.querySelector('#fDel'), () => { list.splice(idx,1); closeSheet(); change(`刪除${L.name}：${L.label(x, idx)}`); });
+  });
+}
+function viewNews(){
+  return `
+  <div class="head"><div><h1>公告</h1><div class="meta">有公告時，網站的導覽列、頁尾和首頁才會出現「公告」；沒有公告時整區隱藏。</div></div><button class="btn" data-add-item="news">＋ 新增公告</button></div>
+  ${listSection('news','依日期排列，最新的在上面。首頁只顯示最新三則')}`;
+}
+function viewContent(){
+  return `
+  <div class="head"><div><h1>網站內容</h1><div class="meta">「關於我們」與「領養流程」頁的文字。用 ↑ ↓ 調整顯示順序。</div></div></div>
+  <section class="card form-card"><h2>關於我們：內文</h2><p class="note">空一行就是新的一段。一行用「## 」開頭是小標題，每行用「- 」開頭是條列。店內照片會放在第一個小標題前面。</p>
+    <div class="field" style="margin-top:14px"><textarea class="tall" id="aboutBody">${esc(draft.about.body)}</textarea></div>
+    <div class="acts"><button class="btn" id="saveAbout">套用內文</button></div></section>
+  ${listSection('team','關於我們頁的「團隊」')}
+  ${listSection('creds','關於我們頁的「證照與資格」')}
+  ${listSection('faq','關於我們頁的「常見問題」')}
+  ${listSection('steps','領養流程頁的時間軸')}
+  ${listSection('notes','領養流程頁的「領養須知」')}`;
+}
+const INFO = [
+  {k:'line',label:'Line 官方帳號 ID',ph:'@252djadk',hint:'含 @。「加入 Line」按鈕和右下角的 LINE 按鈕會連到這個帳號。'},
+  {k:'phone',label:'電話',ph:'0976 737 264'},
+  {k:'instagram',label:'Instagram 帳號',ph:'qiqi_28777',hint:'只填帳號，不用 @ 或網址。'},
+  {k:'facebookName',label:'Facebook 粉絲專頁名稱'},
+  {k:'facebookUrl',label:'Facebook 粉絲專頁網址',ph:'https://www.facebook.com/…',url:1},
+  {k:'hours',label:'營業時間',ph:'每天 14:00 到 22:00',hint:'請和 Google 地圖上登記的時間一致。'},
+  {k:'address',label:'地址',ph:'302 新竹縣竹北市中華路 288 號',hint:'首頁地圖會用這個地址搜尋。'},
+  {k:'mapUrl',label:'Google 地圖分享連結',ph:'https://maps.app.goo.gl/…',url:1},
+  {k:'permit',label:'特定寵物業許可證字號',ph:'特寵業字第 D1150168 號',hint:'顯示在首頁照片的小卡、證照區和頁尾。'},
+  {k:'reviewScore',label:'平均星等',ph:'5.0',half:1},
+  {k:'reviewCount',label:'評論則數',ph:'22',half:1},
+  {k:'reviewMonth',label:'評論數字的紀錄時間',ph:'2026 年 11 月',hint:'評論數會變動，網站上會註明是哪個月的紀錄。星等或則數沒填時，評論區整個隱藏。'},
+];
+function viewInfo(){
+  const f = x => `<div class="field" data-info="${x.k}"><label for="i-${x.k}">${x.label}</label><input id="i-${x.k}" value="${esc(draft.info[x.k])}" placeholder="${esc(x.ph||'')}" ${x.url?'inputmode="url"':''}>${x.hint?`<span class="hint">${x.hint}</span>`:''}</div>`;
+  const halves = INFO.filter(x=>x.half);
+  return `
+  <div class="head"><div><h1>店家資訊</h1><div class="meta">首頁「聯絡與參觀」、頁尾、預約完成頁都會用到。欄位留空，網站上那一列就不顯示。</div></div></div>
+  <section class="card form-card">
+    ${INFO.filter(x=>!x.half && x.k!=='reviewMonth').map(f).join('')}
+    <h2 style="margin:8px 0 14px">Google 評論摘要</h2>
+    <div class="two">${halves.map(f).join('')}</div>${f(INFO.find(x=>x.k==='reviewMonth'))}
+    <div class="acts" style="margin-top:18px"><button class="btn" id="saveInfo">套用店家資訊</button></div></section>`;
+}
+
 function viewSettings(){
   return `
   <div class="head"><div><h1>設定</h1><div class="meta">金鑰只存在這台裝置的瀏覽器裡。</div></div></div>
@@ -305,9 +408,9 @@ function viewSettings(){
     <div class="field" style="margin-top:14px"><label for="tokenInput">金鑰</label><input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(token)}"></div>
     <div class="acts"><button class="btn" id="saveToken">儲存金鑰</button>${token?'<button class="btn ghost" id="clearToken">清除金鑰</button>':''}</div></div>
   <div class="card"><h2>網站</h2>
-    <div class="kv"><span>前台網址</span><a href="${SITE_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${SITE_URL}</a><span>上次發佈</span><b class="mono">${base.updated ? esc(base.updated.replace('T',' ').slice(0,16)) : '—'}</b><span>資料筆數</span><b>${Object.keys(draft.cats).length} 隻種貓、${Object.keys(draft.litters).length} 胎、${draft.kittens.length} 隻幼貓</b></div>
+    <div class="kv"><span>前台網址</span><a href="${SITE_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${SITE_URL}</a><span>上次發佈</span><b class="mono">${base.updated ? esc(base.updated.replace('T',' ').slice(0,16)) : '—'}</b><span>資料筆數</span><b>${Object.keys(draft.cats).length} 隻種貓、${Object.keys(draft.litters).length} 胎、${draft.kittens.length} 隻幼貓、${draft.news.length} 則公告、${draft.faq.length} 題常見問題</b></div>
     <div class="acts"><button class="btn ghost" id="reload">重新讀取網站資料</button></div><p class="note" style="margin-top:8px">重新讀取會捨棄這台裝置上未發佈的草稿。</p></div>
-  <div class="card"><h2>怎麼用</h2><ol><li>「新增一胎」先選爸媽與出生日，再逐隻新增幼貓。新的一胎預設未上架，填好再打開「上架」。</li><li>幼貓找到家了，直接點那一列右邊的「已預訂」或「已送養」。</li><li>所有修改都先存成草稿，按下方「發佈到網站」才會真的更新，約一分鐘後生效。</li><li>照片請用直式或接近 4:5 的構圖，上傳時會自動縮小壓縮。</li></ol></div>`;
+  <div class="card"><h2>怎麼用</h2><ol><li>「新增一胎」先選爸媽與出生日，再逐隻新增幼貓。新的一胎預設未上架，填好再打開「上架」。</li><li>幼貓找到家了，直接點那一列右邊的「已預訂」或「已送養」。</li><li>所有修改都先存成草稿，按下方「發佈到網站」才會真的更新，約一分鐘後生效。</li><li>照片請用直式或接近 4:5 的構圖，上傳時會自動縮小壓縮。</li><li>「公告」「網站內容」「店家資訊」的修改一樣先存成草稿，跟幼貓的修改一起發佈。</li></ol></div>`;
 }
 
 /* ---------- 表單面板 ---------- */
@@ -350,6 +453,7 @@ function kittenForm(litterId, slug){
     <div class="field"><label>花色</label><input id="fColor" list="colorList" value="${esc(k.color)}" placeholder="例：藍色"><datalist id="colorList">${COLORS.map(c=>`<option value="${c}">`).join('')}</datalist></div></div>
     <div class="field"><label>狀態</label><div class="choices" id="fStatus">${Object.keys(STATUS).map(s=>`<button type="button" class="${k.status===s?'on':''}" data-v="${s}">${STATUS[s]}</button>`).join('')}</div></div>
     <div class="field"><label>一句話介紹</label><textarea id="fOne" placeholder="例：一胎裡最先睜眼、也最先爬出產箱的孩子。">${esc(k.one)}</textarea></div>
+    <div class="field" id="fIgField"><label>Instagram 貼文連結</label><input id="fIg" inputmode="url" value="${esc(k.ig||'')}" placeholder="https://www.instagram.com/qiqi_28777/p/…"><span class="hint">選填。幼貓頁會出現「在 Instagram 看更多照片與影片」。</span></div>
     <div class="field"><label>已完成的項目</label><div class="checks">${CHECKS.map(([key,label])=>`<label class="switch"><input type="checkbox" data-check="${key}" ${k.check?.[key]?'checked':''}><i></i>${label}</label>`).join('')}</div></div>
     <div class="pacts"><button class="btn full" id="fSave">${slug?'儲存':'新增'}</button>${slug?'<button class="btn danger full" id="fDel">刪除這隻幼貓</button>':''}</div>`,
   el => {
@@ -359,7 +463,9 @@ function kittenForm(litterId, slug){
     el.querySelector('#fSave').addEventListener('click', () => {
       const name = el.querySelector('#fName').value.trim();
       if (!name) { el.querySelector('#fNameField').classList.add('invalid'); el.querySelector('#fName').focus(); return; }
-      const v = { name, sex: el.querySelector('#fSex .on').dataset.v, color: el.querySelector('#fColor').value.trim() || '未填', status: el.querySelector('#fStatus .on').dataset.v, one: el.querySelector('#fOne').value.trim(), check: Object.fromEntries(CHECKS.map(([key]) => [key, el.querySelector(`[data-check="${key}"]`).checked ? 1 : 0])) };
+      const ig = el.querySelector('#fIg').value.trim();
+      if (ig && !ig.startsWith('https://www.instagram.com/')) { el.querySelector('#fIgField').classList.add('invalid'); toast('Instagram 連結要以 https://www.instagram.com/ 開頭。', true); return; }
+      const v = { ig, name, sex: el.querySelector('#fSex .on').dataset.v, color: el.querySelector('#fColor').value.trim() || '未填', status: el.querySelector('#fStatus .on').dataset.v, one: el.querySelector('#fOne').value.trim(), check: Object.fromEntries(CHECKS.map(([key]) => [key, el.querySelector(`[data-check="${key}"]`).checked ? 1 : 0])) };
       const newSlug = slug ? k.slug : slugify(name, null, draft.kittens.map(x=>x.slug));
       if (photo) { const path = `${IMG_DIR}/${newSlug}-${Date.now().toString(36)}.jpg`; images[path] = photo; v.img = path.slice(4); }
       if (slug) { Object.assign(k, v); closeSheet(); change(`修改 ${name}`); }
@@ -426,8 +532,8 @@ async function publish(){
     const paths = Object.keys(images); let i = 0;
     for (const p of paths) { btn.textContent = `上傳照片 ${++i}/${paths.length}`; await putFile(p, images[p].split(',')[1], `後台上傳照片 ${p}`); }
     btn.textContent = '寫入資料…';
-    const body = utf8ToB64(JSON.stringify({ updated: new Date().toISOString(), cats: draft.cats, litters: draft.litters, kittens: draft.kittens }, null, 1) + '\n');
-    const msg = `後台更新幼貓資料：${log.slice(-3).join('、')}${log.length>3?` 等 ${log.length} 項`:''}`;
+    const body = utf8ToB64(JSON.stringify({ ...draft, updated: new Date().toISOString() }, null, 1) + '\n');
+    const msg = `後台更新網站資料：${log.slice(-3).join('、')}${log.length>3?` 等 ${log.length} 項`:''}`;
     let res;
     try { res = await putFile(DATA_PATH, body, msg, sha); }
     catch(e) { if (e.status===409 || e.status===422) { const j = await gh(`contents/${DATA_PATH}?ref=${BRANCH}`); res = await putFile(DATA_PATH, body, msg, j.sha); } else throw e; }
@@ -447,6 +553,19 @@ function bind(){
   document.querySelectorAll('[data-edit-kitten]').forEach(b => b.addEventListener('click', () => { const k = draft.kittens.find(x=>x.slug===b.dataset.editKitten); kittenForm(k.litter, k.slug); }));
   document.querySelectorAll('[data-add-cat]').forEach(b => b.addEventListener('click', () => catForm(b.dataset.addCat, null)));
   document.querySelectorAll('[data-edit-cat]').forEach(b => b.addEventListener('click', () => catForm(draft.cats[b.dataset.editCat].role, b.dataset.editCat)));
+  document.querySelectorAll('[data-add-item]').forEach(b => b.addEventListener('click', () => itemForm(b.dataset.addItem, null)));
+  document.querySelectorAll('[data-edit-item]').forEach(b => b.addEventListener('click', () => { const [key, i] = b.dataset.editItem.split(':'); itemForm(key, +i); }));
+  document.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => { const [key, i, d] = b.dataset.move.split(':'); const list = getList(key), a = +i, z = a + +d; if (z<0 || z>=list.length) return; [list[a], list[z]] = [list[z], list[a]]; change(`調整${LISTS[key].name}順序`); }));
+  const sa = document.getElementById('saveAbout'); if (sa) sa.addEventListener('click', () => { const v = document.getElementById('aboutBody').value.replace(/\r/g,'').trim(); if (v === draft.about.body) { toast('內文沒有變更。'); return; } draft.about.body = v; change('修改關於我們內文'); toast('已套用，記得按下方「發佈到網站」。'); });
+  const si = document.getElementById('saveInfo'); if (si) si.addEventListener('click', () => {
+    const v = Object.fromEntries(INFO.map(x => [x.k, document.getElementById('i-'+x.k).value.trim()]));
+    v.instagram = v.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/^@/,'').replace(/\/.*$/,'');
+    const badUrl = INFO.find(x => x.url && v[x.k] && !/^https:\/\//.test(v[x.k]));
+    if (badUrl) { document.querySelector(`[data-info="${badUrl.k}"]`).classList.add('invalid'); toast(`${badUrl.label}要以 https:// 開頭。`, true); return; }
+    if (v.reviewScore && !(+v.reviewScore >= 0 && +v.reviewScore <= 5)) { document.querySelector('[data-info="reviewScore"]').classList.add('invalid'); toast('星等請填 0 到 5 之間的數字，例如 4.9。', true); return; }
+    const diff = INFO.filter(x => (draft.info[x.k]||'') !== v[x.k]).map(x=>x.label);
+    if (!diff.length) { toast('店家資訊沒有變更。'); return; }
+    Object.assign(draft.info, v); change(`修改店家資訊：${diff.slice(0,3).join('、')}${diff.length>3?' 等':''}`); toast('已套用，記得按下方「發佈到網站」。'); });
   document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); tab = a.dataset.tabLink; render(); }));
   const st = document.getElementById('saveToken'); if (st) st.addEventListener('click', async () => { token = document.getElementById('tokenInput').value.trim(); if (!token) return; ls.set('qiqi-admin-token', token); toast('已儲存，正在確認金鑰…'); try { await gh(`contents/${DATA_PATH}?ref=${BRANCH}`); toast('金鑰可以使用。'); tab='kittens'; render(); } catch(e) { toast(e.message, true); } });
   const ct = document.getElementById('clearToken'); if (ct) ct.addEventListener('click', () => { token=''; ls.del('qiqi-admin-token'); render(); toast('已清除金鑰'); });
@@ -459,11 +578,17 @@ document.getElementById('discard').addEventListener('click', discard);
 let toastTimer;
 function toast(html, err=false, ms=3500){ const t = document.getElementById('toast'); t.innerHTML = html; t.className = 'toast' + (err?' err':''); t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ t.hidden = true; }, ms); }
 
+/* 舊版資料或舊草稿沒有公告、內容、店家資訊等欄位時補上空值，畫面才不會出錯。 */
+function normalize(d){
+  d.cats ||= {}; d.litters ||= {}; d.kittens ||= []; d.news ||= []; d.faq ||= []; d.info ||= {};
+  d.adopt = { steps:[], notes:[], ...(d.adopt||{}) }; d.about = { body:'', team:[], creds:[], ...(d.about||{}) };
+  return d;
+}
 async function boot(fresh=false){
   try {
-    base = await fetchRemote(); base.cats = base.cats || {};
+    base = normalize(await fetchRemote());
     const saved = fresh ? null : (() => { try { return JSON.parse(ls.get('qiqi-admin-draft')); } catch(e){ return null; } })();
-    if (saved && saved.draft && saved.log?.length) { draft = saved.draft; log = saved.log; images = saved.images || {}; toast('已還原上次未發佈的草稿。'); }
+    if (saved && saved.draft && saved.log?.length) { draft = normalize({ ...clone(base), ...saved.draft }); log = saved.log; images = saved.images || {}; toast('已還原上次未發佈的草稿。'); }
     else { draft = clone(base); log = []; images = {}; ls.del('qiqi-admin-draft'); }
     render();
   } catch(e) { app.innerHTML = `<div class="empty" style="margin-top:24px">${esc(e.message)}<br><button class="btn ghost" style="margin-top:14px" data-reload>重試</button></div>`; app.querySelector('[data-reload]').addEventListener('click', () => location.reload()); }

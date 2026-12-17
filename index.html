@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2l57vuPsVP41u1WDS0g9PmbrzQyjM/hlCHctAh8t7a4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lx546s8kDfBJ+7+74zDP3tmnCsRK1yBlklqcOP16hZM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>錡錡貓舍</title>
@@ -688,7 +688,7 @@ footer h4{letter-spacing:.02em;font-weight:600}
     <div><span class="brand">錡錡貓舍<small>Meow x Qi Qi cattery</small></span><p>位於新竹竹北的英國短毛貓舍。參觀採預約制，歡迎先透過 Line 與我們聊聊。</p></div>
     <div><h4>瀏覽</h4><ul><li><a href="#kittens">幼貓找家</a></li><li><a href="#cats">種公種母</a></li><li><a href="#about">關於我們</a></li><li data-news-link><a href="#news">公告</a></li></ul></div>
     <div><h4>領養</h4><ul><li><a href="#adopt">領養流程與須知</a></li><li><a href="#faq">常見問題</a></li><li><a href="#inquiry">預約看貓</a></li><li><a href="#waitlist">登記候補</a></li></ul></div>
-    <div><h4>聯絡</h4><ul><li>Line 官方帳號 <span class="mono">@252djadk</span></li><li><a href="tel:+886976737264">電話 <span class="mono">0976 737 264</span></a></li><li><a href="https://www.instagram.com/qiqi_28777/" target="_blank" rel="noopener">Instagram <span class="mono">@qiqi_28777</span></a></li><li><a href="https://www.facebook.com/p/%E9%8C%A1%E9%8C%A1%E8%B2%93%E8%88%8D-Meow-x-Qi-Qi-cattery-61591605988475/" target="_blank" rel="noopener">Facebook 錡錡貓舍 Meow x Qi Qi cattery</a></li><li><a href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener">302 新竹縣竹北市中華路 288 號，在 Google 地圖查看</a></li><li>特定寵物業許可證 特寵業字第 D1150168 號</li></ul></div>
+    <div><h4>聯絡</h4><ul id="footContact"><li>Line 官方帳號 <span class="mono">@252djadk</span></li><li><a href="tel:+886976737264">電話 <span class="mono">0976 737 264</span></a></li><li><a href="https://www.instagram.com/qiqi_28777/" target="_blank" rel="noopener">Instagram <span class="mono">@qiqi_28777</span></a></li></ul></div>
   </div>
   <div class="wrap seo">貓舍，新竹貓舍，竹北貓舍，新竹縣貓舍，英國短毛貓舍，英短貓舍，金漸層貓舍，藍貓貓舍，幼貓認養，採預約制</div>
   <div class="legal"><div class="wrap"><span>Designed by Kai-Chun&ensp;Copyright © 2026 錡錡貓舍 Qiqi Cattery&ensp;<a href="https://github.com/kev0623/qiqi_cattery/blob/main/img/CREDITS.md" target="_blank" rel="noopener" class="tiny">照片授權</a></span><span>累積人氣: <span class="mono" id="hits">1,208</span></span></div></div>
@@ -710,27 +710,67 @@ footer h4{letter-spacing:.02em;font-weight:600}
 const TODAY = new Date();
 /* 幼貓與胎的資料由 data/site.json 載入（後台 admin.html 會改寫這個檔）。未上架的胎不顯示。 */
 let cats = {}, litters = {}, kittens = [];
+/* 公告、常見問題、領養流程、關於我們、店家資訊也都由後台維護，存在同一個檔。 */
+let news = [], faq = [], adopt = {steps:[],notes:[]}, about = {body:'',team:[],creds:[]}, info = {}, mapQuery = '';
 async function loadData(){
   try {
     const r = await fetch('data/site.json?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) throw new Error(r.status);
     /* 資料一律先轉成純文字再放進頁面：site.json 的任何欄位都不會被當成 HTML 或程式執行。 */
     const esc = v => String(v).replace(/[&<>"'`]/g, c => '&#' + c.charCodeAt(0) + ';');
     const clean = v => typeof v === 'string' ? esc(v) : Array.isArray(v) ? v.map(clean) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [esc(k), clean(x)])) : v;
-    const d = clean(await r.json());
+    const raw = await r.json(), d = clean(raw);
     cats = d.cats || {};
+    news = (d.news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    faq = d.faq || []; adopt = { steps:[], notes:[], ...(d.adopt||{}) }; about = { body:'', team:[], creds:[], ...(d.about||{}) }; info = d.info || {};
+    /* 地圖搜尋字串在網址裡用 encodeURIComponent 處理，所以取未轉換的原文。 */
+    mapQuery = raw.info?.address ? `錡錡貓舍 ${raw.info.address}` : '';
     litters = Object.fromEntries(Object.entries(d.litters||{}).filter(([,l])=>l.published));
     kittens = (d.kittens||[]).filter(k=>litters[k.litter]);
   } catch(e) { console.warn('載入 data/site.json 失敗', e); }
 }
 const catLitters = slug => Object.keys(litters).filter(id=>litters[id].dam===slug||litters[id].sire===slug);
-/* 公告：目前沒有正式公告。要新增時在這裡加一筆 {date:'2026-12-01',tag:'分類',title:'標題',body:'內文'}，導覽列的「公告」連結會自動出現。 */
-const news = [];
-const faq = [
-  ['預約與參觀',[['參觀一定要預約嗎？','是的。為了幼貓與母貓的健康，我們採預約制，每個時段只接待一組家庭。可透過 Line 或網站表單預約。'],['可以帶小孩或其他寵物來參觀嗎？','歡迎帶小孩，請陪同並避免抱起幼貓。為了防疫，請勿攜帶其他寵物。']]],
-  ['費用與訂金',[['幼貓的價格？','依花色與血統不同，我們會在您詢問後以 Line 告知。費用包含晶片、三劑疫苗、驅蟲、基因檢測、血統書與離家禮包。'],['訂金如何支付？','確認預訂後，以匯款支付 30% 訂金，餘款於接貓日支付。目前不提供線上刷卡。']]],
-  ['健康保證',[['幼貓離家前做了哪些檢查？','三劑核心疫苗、基礎驅蟲、植入晶片、PKD 與 HCM 基因檢測、以及獸醫師健康檢查。'],['有健康保證嗎？','接貓後 7 天內的傳染病由我們負責，先天性遺傳疾病保證一年。詳細條款會在合約中列明。']]],
-  ['接貓之後',[['幼貓幾週可以帶回家？','原則上滿 16 週齡（約四個月），並完成三劑疫苗、健康檢查及相關基因檢測，經獸醫評估健康狀況穩定後，才會安排前往新家。我們不追求提早交付。'],['接回家後有問題可以問你們嗎？','當然。每一個 Qiqi 的孩子都有終身諮詢，我們也會邀請您加入飼主群組。']]],
-];
+/* 常見問題依分類分組，分類順序照後台排列的順序。 */
+const faqGroups = () => { const g = []; faq.forEach(x => { let e = g.find(y=>y[0]===x.group); if (!e) g.push(e = [x.group, []]); e[1].push([x.q, x.a]); }); return g; };
+/* 店家資訊：資料已轉成純文字，網址只接受 https 開頭，避免被塞入 javascript: 之類的連結。 */
+const safeUrl = u => /^https:\/\//.test(u||'') ? u : '';
+const lineUrl = () => info.line ? `https://line.me/R/ti/p/${info.line}` : '';
+const igUrl = () => info.instagram ? `https://www.instagram.com/${info.instagram}/` : '';
+const telUrl = () => { const n = String(info.phone||'').replace(/\D/g,''); return n ? `tel:+886${n.replace(/^0/,'')}` : ''; };
+const mapEmbed = () => mapQuery ? `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&hl=zh-TW&output=embed` : '';
+/* 關於我們的內文格式：空行分段，「## 」開頭是小標題，每行「- 」開頭是條列。第一個小標題前插入店內照片。 */
+function aboutHtml(){
+  let photoDone = false; const photo = () => photoDone ? '' : (photoDone = true, ph('v1','','','shop-cabins.jpg','錡錡貓舍店內的貓屋與貓咪'));
+  const out = String(about.body||'').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => {
+    if (b.startsWith('## ')) return photo() + `<h2>${b.slice(3)}</h2>`;
+    const lines = b.split('\n').map(x=>x.trim());
+    if (lines.every(x=>x.startsWith('- '))) return `<ul>${lines.map(x=>`<li>${x.slice(2)}</li>`).join('')}</ul>`;
+    return `<p>${lines.join('<br>')}</p>`;
+  }).join('');
+  return out ? out + photo() : '';
+}
+function contactList(){
+  const rows = [
+    info.line && ['Line 官方帳號', `<span class="mono">${info.line}</span>`],
+    info.phone && ['電話', `<a class="link" href="${telUrl()}"><span class="mono">${info.phone}</span></a>`],
+    info.instagram && ['Instagram', `<a class="link" href="${igUrl()}" target="_blank" rel="noopener"><span class="mono">@${info.instagram}</span></a>`],
+    safeUrl(info.facebookUrl) && ['Facebook', `<a class="link" href="${safeUrl(info.facebookUrl)}" target="_blank" rel="noopener">${info.facebookName||'Facebook 粉絲專頁'}</a>`],
+    info.hours && ['營業時間', `${info.hours}，參觀請先預約`],
+    info.address && ['地址', info.address]].filter(Boolean);
+  return rows.map(([t,v])=>`<dt>${t}</dt><dd>${v}</dd>`).join('');
+}
+/* 頁尾聯絡欄與 LINE 浮動鈕在資料載入後改用後台的資料。 */
+function fillChrome(){
+  const fc = document.getElementById('footContact');
+  if (fc) fc.innerHTML = [
+    info.line && `<li>Line 官方帳號 <span class="mono">${info.line}</span></li>`,
+    info.phone && `<li><a href="${telUrl()}">電話 <span class="mono">${info.phone}</span></a></li>`,
+    info.instagram && `<li><a href="${igUrl()}" target="_blank" rel="noopener">Instagram <span class="mono">@${info.instagram}</span></a></li>`,
+    safeUrl(info.facebookUrl) && `<li><a href="${safeUrl(info.facebookUrl)}" target="_blank" rel="noopener">Facebook ${info.facebookName||''}</a></li>`,
+    info.address && (safeUrl(info.mapUrl) ? `<li><a href="${safeUrl(info.mapUrl)}" target="_blank" rel="noopener">${info.address}，在 Google 地圖查看</a></li>` : `<li>${info.address}</li>`),
+    info.permit && `<li>特定寵物業許可證 ${info.permit}</li>`].filter(Boolean).join('');
+  const fab = document.querySelector('.line-fab'); if (fab) { if (info.line) fab.href = lineUrl(); else fab.remove(); }
+  document.querySelectorAll('[data-news-link]').forEach(el => { el.hidden = !news.length; });
+}
 
 /* ---------- Helpers ---------- */
 const STATUS = {available:'可預約',reserved:'已預訂',adopted:'已送養'};
@@ -758,7 +798,7 @@ views.home = () => {
       <p class="sub">位於新竹竹北的英國短毛貓舍。幼貓完成三劑疫苗與健康檢查，滿 16 週才離家。</p>
       <div class="acts"><a class="btn lg" href="#kittens">看看找家中的寶寶</a><a class="btn ghost lg" href="#adopt">了解領養流程</a></div>
     </div>
-    <div class="hero-media">${ph('v1','','','hero-kitten.jpg','錡錡貓舍的焦糖藍金英國短毛貓妹妹小冬瓜')}<div class="float"><b>特定寵物業許可證</b><span>特寵業字第 D1150168 號</span></div></div>
+    <div class="hero-media">${ph('v1','','','hero-kitten.jpg','錡錡貓舍的焦糖藍金英國短毛貓妹妹小冬瓜')}${info.permit?`<div class="float"><b>特定寵物業許可證</b><span>${info.permit}</span></div>`:''}</div>
   </div></section>
   <section class="section tight"><div class="wrap">${secTitle('找家中的寶寶','照片與介紹來自貓舍的 Instagram。','<a class="link" href="#kittens">查看全部幼貓</a>')}
     <div class="grid g4">${live.map(kcard).join('')}</div></div></section>
@@ -781,9 +821,9 @@ views.home = () => {
   </div></section>
   <section class="section stone" id="home-contact"><div class="wrap contact">
     <div><h2 style="font-size:30px">聯絡與參觀</h2><p style="color:var(--fg-2);margin-top:14px;max-width:30em">參觀採預約制，每個時段只接待一組家庭。最快的方式是加 Line 跟我們聊聊，或填寫預約表單。</p>
-      <dl><dt>Line 官方帳號</dt><dd><span class="mono">@252djadk</span></dd><dt>電話</dt><dd><a class="link" href="tel:+886976737264"><span class="mono">0976 737 264</span></a></dd><dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/qiqi_28777/" target="_blank" rel="noopener"><span class="mono">@qiqi_28777</span></a></dd><dt>Facebook</dt><dd><a class="link" href="https://www.facebook.com/p/%E9%8C%A1%E9%8C%A1%E8%B2%93%E8%88%8D-Meow-x-Qi-Qi-cattery-61591605988475/" target="_blank" rel="noopener">錡錡貓舍 Meow x Qi Qi cattery</a></dd><dt>營業時間</dt><dd>每天 14:00 到 22:00，參觀請先預約</dd><dt>地址</dt><dd>302 新竹縣竹北市中華路 288 號</dd></dl>
-      <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#inquiry">預約看貓</a><a class="btn ghost" href="https://line.me/R/ti/p/@252djadk" target="_blank" rel="noopener">加入 Line</a><a class="btn ghost" href="https://www.instagram.com/qiqi_28777/" target="_blank" rel="noopener">Instagram</a></div></div>
-    <div class="map"><a class="fallback" href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟錡錡貓舍"><div class="pin"></div><div class="lbl">錡錡貓舍 · 竹北市中華路 288 號</div></a><iframe src="https://www.google.com/maps?q=%E9%8C%A1%E9%8C%A1%E8%B2%93%E8%88%8D+302%E6%96%B0%E7%AB%B9%E7%B8%A3%E7%AB%B9%E5%8C%97%E5%B8%82%E4%B8%AD%E8%8F%AF%E8%B7%AF288%E8%99%9F&z=16&hl=zh-TW&output=embed" title="錡錡貓舍位置地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="open" href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener">在 Google 地圖中開啟</a></div>
+      <dl>${contactList()}</dl>
+      <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#inquiry">預約看貓</a>${lineUrl()?`<a class="btn ghost" href="${lineUrl()}" target="_blank" rel="noopener">加入 Line</a>`:''}${igUrl()?`<a class="btn ghost" href="${igUrl()}" target="_blank" rel="noopener">Instagram</a>`:''}</div></div>
+    ${mapEmbed()||safeUrl(info.mapUrl)?`<div class="map">${safeUrl(info.mapUrl)?`<a class="fallback" href="${safeUrl(info.mapUrl)}" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟錡錡貓舍"><div class="pin"></div><div class="lbl">錡錡貓舍 · ${info.address||''}</div></a>`:''}${mapEmbed()?`<iframe src="${mapEmbed()}" title="錡錡貓舍位置地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`:''}${safeUrl(info.mapUrl)?`<a class="open" href="${safeUrl(info.mapUrl)}" target="_blank" rel="noopener">在 Google 地圖中開啟</a>`:''}</div>`:''}
   </div></section>`;
 };
 
@@ -863,43 +903,32 @@ views.cat = slug => {
 views.about = () => `
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 關於我們</div><h1>關於我們</h1></div></section>
   <section class="wrap"><div class="article">
-    <p>錡錡貓舍的高雄總店成立至今 2 年，2026 年起在竹北開設分店，團隊累積 8 年寵物行業資歷。</p>
-    <p>我們始終相信，繁育不只是延續美好的血統，更是一份對生命的承諾與責任。</p>
-    <p>我們堅持以健康為首要、品種特質為基礎、愛與陪伴為核心，重視每一隻幼貓的健康、性格及成長過程，提供乾淨、舒適且安心的生活環境，讓孩子們在充滿愛的環境中健康成長。</p>
-    ${ph('v1','','','shop-cabins.jpg','錡錡貓舍店內的貓屋與貓咪')}
-    <h2>我們的繁育與照護原則</h2>
-    <ul><li>重視種貓的健康管理與遺傳疾病篩檢。</li><li>幼貓皆須完成三劑核心疫苗接種。</li><li>完成基礎驅蟲、獸醫健康檢查及相關基因檢測。</li><li>重視幼貓的社會化訓練與日常互動。</li><li>確認幼貓能夠獨立進食、使用貓砂，且健康狀況穩定。</li><li>提供新手飼養指導與售後關懷服務。</li></ul>
-    <h2>幼貓幾週才可以到新家？</h2>
-    <p>我們原則上安排幼貓於滿 16 週齡（約四個月）後，並確認完成三劑疫苗、健康檢查及相關基因檢測，經獸醫評估健康狀況穩定，才會安排前往新家。</p>
-    <p>我們不追求提早交付，更不因商業考量而犧牲幼貓的健康與成長需求。</p>
-    <p>對我們而言，每一隻貓咪都不是商品，而是值得被珍惜的生命。</p>
-    <p>我們希望交到家長手中的，不僅是一隻漂亮的貓咪，更是一位健康、親人，能夠陪伴家人長久歲月的家庭成員。</p>
-    <p>用心繁育，以愛守護，讓每一份相遇都成為幸福的開始。</p>
+    ${aboutHtml()}
   </div></section>
-  <section class="section"><div class="wrap">${secTitle('團隊')}
-    <div class="team"><div>${ph('v3')}<b>琪琪</b><span>貓舍主人，WCF 註冊繁育者</span><p>前獸醫助理，負責配種計畫、產房與所有健康紀錄。</p></div><div>${ph('v2')}<b>阿凱</b><span>環境與攝影</span><p>負責貓舍的恆溫設備、每日清潔，以及網站上所有照片。</p></div><div>${ph('v5')}<b>林醫師</b><span>合作獸醫師，安心動物醫院</span><p>所有幼貓離家前的健檢與疫苗由林醫師執行。</p></div></div></div></section>
-  <section class="section tight stone"><div class="wrap">${secTitle('證照與資格')}
-    <div class="creds"><div class="cred"><div class="mark">W</div><b>WCF 貓舍註冊</b><span>World Cat Federation，貓舍名 Qiqi</span><span class="mono">2023 年註冊</span></div><div class="cred"><div class="mark">特</div><b>特定寵物業許可證</b><span>特寵業字第 D1150168 號</span><span class="mono">繁殖業</span></div><div class="cred"><div class="mark">醫</div><b>合作獸醫院</b><span>安心動物醫院，定期訪視</span></div><div class="cred"><div class="mark">基</div><b>種貓基因檢測</b><span>PKD、HCM 全數 N/N</span><span class="mono">台大獸醫院</span></div></div></div></section>
-  <section class="section" id="faq-section"><div class="wrap">${secTitle('常見問題')}
-    <div class="grid g2" style="gap:0 64px">${faq.map(([g,qs])=>`<div class="faq-group"><h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join('')}</div>`).join('')}</div></div></section>
-  <section class="section tight stone"><div class="wrap">
-    <div class="greview"><div><div class="score"><b>5.0</b><span class="stars" role="img" aria-label="5 顆星，滿分 5 顆星">★★★★★</span></div><h2>Google 地圖上 22 則評論，平均 5.0 顆星</h2><p>飼主的心得都留在 Google 地圖上，歡迎直接看他們怎麼說。數字為 2026 年 11 月的紀錄。</p></div>
-      <a class="btn" href="https://maps.app.goo.gl/X4v9izsqrUQpVeN46" target="_blank" rel="noopener">在 Google 地圖看評論</a></div></div></section>
+  ${about.team.length?`<section class="section"><div class="wrap">${secTitle('團隊')}
+    <div class="team">${about.team.map((t,i)=>`<div>${ph('v'+(2+i%4))}<b>${t.name}</b>${t.role?`<span>${t.role}</span>`:''}${t.bio?`<p>${t.bio}</p>`:''}</div>`).join('')}</div></div></section>`:''}
+  ${about.creds.length?`<section class="section tight stone"><div class="wrap">${secTitle('證照與資格')}
+    <div class="creds">${about.creds.map(c=>`<div class="cred"><div class="mark">${c.mark||''}</div><b>${c.title}</b>${c.desc?`<span>${c.desc}</span>`:''}${c.note?`<span class="mono">${c.note}</span>`:''}</div>`).join('')}</div></div></section>`:''}
+  ${faq.length?`<section class="section" id="faq-section"><div class="wrap">${secTitle('常見問題')}
+    <div class="grid g2" style="gap:0 64px">${faqGroups().map(([g,qs])=>`<div class="faq-group"><h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><div class="a">${a}</div></details>`).join('')}</div>`).join('')}</div></div></section>`:''}
+  ${info.reviewCount&&info.reviewScore?`<section class="section tight stone"><div class="wrap">
+    <div class="greview"><div><div class="score"><b>${info.reviewScore}</b><span class="stars" role="img" aria-label="${info.reviewScore} 顆星，滿分 5 顆星">${'★'.repeat(Math.round(+info.reviewScore)||0)}</span></div><h2>Google 地圖上 ${info.reviewCount} 則評論，平均 ${info.reviewScore} 顆星</h2><p>飼主的心得都留在 Google 地圖上，歡迎直接看他們怎麼說。${info.reviewMonth?`數字為 ${info.reviewMonth}的紀錄。`:''}</p></div>
+      ${safeUrl(info.mapUrl)?`<a class="btn" href="${safeUrl(info.mapUrl)}" target="_blank" rel="noopener">在 Google 地圖看評論</a>`:''}</div></div></section>`:''}
   <section class="section" id="gallery-section"><div class="wrap">${secTitle('送養相簿','已經到新家的孩子們，照片由飼主提供。')}
     <div class="wall">${kittens.filter(k=>k.status==='adopted').map(k=>ph(k.v,'sq',`<span class="credit">${k.name}</span>`,k.img,alt(k,'幼貓'))).join('')}</div></div></section>`;
 
 views.news = () => `
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 公告</div><h1>公告</h1></div></section>
-  <section class="section" style="padding-top:0"><div class="wrap">${news.length?'':'<div class="empty">目前沒有公告。最新消息請看我們的 Instagram。</div>'}<div class="news-list">${news.map(n=>`<div class="news-item"><span class="mono">${fmt(n.date)}</span><div><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.body}</p></div></div>`).join('')}</div></div></section>`;
+  <section class="section" style="padding-top:0"><div class="wrap">${news.length?'':'<div class="empty">目前沒有公告。最新消息請看我們的 Instagram。</div>'}<div class="news-list">${news.map(n=>`<div class="news-item"><span class="mono">${fmt(n.date)}</span><div><span class="tag">${n.tag||'公告'}</span><h3>${n.title}</h3><p>${String(n.body||'').replace(/\n/g,'<br>')}</p></div></div>`).join('')}</div></div></section>`;
 
 views.adopt = () => {
-  const steps = [['線上詢問','透過 Line 或表單告訴我們您的居住環境與養貓經驗。我們會在一個工作天內回覆。','隨時'],['預約參觀','到貓舍看孩子、看爸媽、看他們生活的地方。每時段只接待一組家庭。','幼貓滿 6 週後'],['確認與訂金','雙方都覺得合適，簽訂領養合約並支付 30% 訂金。','參觀後 3 天內'],['等待離家','孩子完成三劑疫苗、晶片與健檢。我們每週更新照片與體重。','滿 16 週前'],['接貓日','帶著外出籠來接他。我們交給您一整本紀錄與離家禮包。','滿 16 週'],['終身諮詢','接回家後的任何問題都可以問我們，也歡迎加入飼主群組。','之後的每一天']];
+  const steps = adopt.steps.map(s=>[s.title,s.body,s.when]);
   return `
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / 領養流程</div><h1>領養流程與須知</h1><p>幼貓滿 16 週才離家，實際等待時間依孩子的週齡而定。</p></div></section>
-  <section class="section" style="padding-top:16px"><div class="wrap"><div class="timeline">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="when">${s[2]}</div></div></div>`).join('')}</div></div></section>
-  <section class="section tight stone"><div class="wrap">${secTitle('領養須知')}
-    <div style="max-width:720px"><details><summary>費用包含什麼</summary><div class="a">晶片、三劑核心疫苗、基礎驅蟲、PKD 與 HCM 基因檢測、獸醫健檢、WCF 血統書、以及一週份的原食與用慣的貓砂。</div></details><details><summary>健康保證</summary><div class="a">接貓後 7 天內的傳染病由我們負責醫療或更換；先天性遺傳疾病保證一年。詳細條款列於領養合約。</div></details><details><summary>什麼情況我們不會送養</summary><div class="a">家中有未結紮的異性貓、計畫放養或散養、租屋處不允許養寵物、或無法親自來參觀的情況。</div></details><details><summary>可以退還嗎</summary><div class="a">如果任何原因無法繼續照顧，請先聯絡我們。Qiqi 的孩子永遠可以回家，我們會協助找下一個家庭。</div></details></div>
-    <div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#inquiry">預約看貓</a><a class="btn ghost" href="#faq">看常見問題</a></div></div></section>`;
+  ${steps.length?`<section class="section" style="padding-top:16px"><div class="wrap"><div class="timeline">${steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="when">${s[2]}</div></div></div>`).join('')}</div></div></section>`:''}
+  <section class="section tight stone"><div class="wrap">${adopt.notes.length?secTitle('領養須知'):''}
+    <div style="max-width:720px">${adopt.notes.map(n=>`<details><summary>${n.q}</summary><div class="a">${n.a}</div></details>`).join('')}</div>
+    <div style="margin-top:${adopt.notes.length?40:0}px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#inquiry">預約看貓</a><a class="btn ghost" href="#faq">看常見問題</a></div></div></section>`;
 };
 
 let prefillKitten = null, submitted = null;
@@ -908,7 +937,7 @@ views.inquiry = (mode='inquiry') => {
   if (submitted===mode) return `
   <section class="page-head"><div class="wrap"><div class="crumb"><a href="#home">首頁</a> / ${isWait?'登記候補':'預約看貓'}</div></div></section>
   <section class="section" style="padding-top:0"><div class="wrap"><div class="success"><h2>${isWait?'已登記候補':'已收到您的預約'}</h2><p>${isWait?'下一胎出生後，我們會依登記順序透過 Line 通知您。':'我們會在一個工作天內透過 Line 與您聯絡，確認參觀時段。'}</p><p>建議先加入 Line 官方帳號，之後的聯繫都在那裡進行。</p>
-    <div class="line"><span class="copybox"><span class="mono">@252djadk</span><button class="btn ghost sm" id="copyLine">複製</button></span><a class="btn gold" href="https://line.me/R/ti/p/@252djadk" target="_blank" rel="noopener">開啟 Line</a></div>
+    ${info.line?`<div class="line"><span class="copybox"><span class="mono">${info.line}</span><button class="btn ghost sm" id="copyLine">複製</button></span><a class="btn gold" href="${lineUrl()}" target="_blank" rel="noopener">開啟 Line</a></div>`:''}
     <div style="margin-top:28px"><a class="link" href="#kittens">回到幼貓找家</a></div></div></div></section>`;
   const live = kittens.filter(k=>k.status==='available');
   return `
@@ -928,7 +957,7 @@ views.inquiry = (mode='inquiry') => {
       <div class="field"><label>養貓經驗</label><div class="radios">${['第一次養貓','曾經養過','目前有貓'].map(c=>`<label><input type="radio" name="exp" value="${c}">${c}</label>`).join('')}</div></div>
       <div class="field"><label for="msg">想跟我們說的話</label><textarea id="msg" name="msg" placeholder="家裡有誰、目前的寵物、為什麼想養英短"></textarea></div>
     </fieldset>
-    ${isWait?'':`<fieldset><legend>期望參觀時段</legend><div class="field"><div class="radios">${['平日','週末','都可以'].map((c,i)=>`<label><input type="radio" name="slot" value="${c}" ${i===2?'checked':''}>${c}</label>`).join('')}</div><span class="hint">營業時間為每天 14:00 到 22:00，我們會再跟您確認實際時間。</span></div></fieldset>`}
+    ${isWait?'':`<fieldset><legend>期望參觀時段</legend><div class="field"><div class="radios">${['平日','週末','都可以'].map((c,i)=>`<label><input type="radio" name="slot" value="${c}" ${i===2?'checked':''}>${c}</label>`).join('')}</div><span class="hint">${info.hours?`營業時間為${info.hours}，`:''}我們會再跟您確認實際時間。</span></div></fieldset>`}
     <button class="btn gold" type="submit">${isWait?'送出候補登記':'送出預約'}</button>
   </form></div></section>`;
 };
@@ -968,7 +997,7 @@ function bind(){
     submitted = f.querySelector('[name=color]') ? 'waitlist' : 'inquiry'; prefillKitten=null; route(); });
   document.querySelectorAll('.thumbs .ph').forEach(t=>t.addEventListener('click',()=>{ document.querySelectorAll('.thumbs .ph').forEach(x=>x.classList.remove('on')); t.classList.add('on'); const src=t.querySelector('img'), main=document.querySelector('.gallery .main img'); if(src&&main){ main.src=src.src; main.alt=src.alt; } }));
   const cp = document.getElementById('copyLine');
-  if (cp) cp.addEventListener('click',()=>{ navigator.clipboard?.writeText('@252djadk').then(()=>{cp.textContent='已複製';},()=>{cp.textContent='@252djadk';}); });
+  if (cp) cp.addEventListener('click',()=>{ const id = cp.previousElementSibling.textContent; navigator.clipboard?.writeText(id).then(()=>{cp.textContent='已複製';},()=>{cp.textContent=id;}); });
 }
 window.addEventListener('hashchange', route);
 /* Theme toggle: explicit choice is stored per browser; no stored choice follows the system setting. */
@@ -984,8 +1013,8 @@ document.getElementById('lightbox').addEventListener('click',e=>{ if(e.target.id
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled', window.scrollY>40),{passive:true});
 // Links that open a view without changing hash (same-hash click): force re-route
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(a && a.getAttribute('href')===location.hash){ e.preventDefault(); route(); } });
-document.querySelectorAll('[data-news-link]').forEach(el => { el.hidden = !news.length; });
-loadData().then(route);
+document.querySelectorAll('[data-news-link]').forEach(el => { el.hidden = true; });
+loadData().then(()=>{ fillChrome(); route(); });
 </script>
 
 </body>
