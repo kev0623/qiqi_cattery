@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IUEW17pf4aK1iV4L2eYh7Pa+ikgq2VWOBVOM2yZHRJI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MR/VtgUTZTTuCfGyYjl5kwPIwLIwlZLfmEv23a3ptMQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src https://www.google.com https://www.instagram.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -64,6 +64,7 @@ img{max-width:100%;display:block}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
 .brand{font-family:var(--display);font-size:20px;letter-spacing:.14em;font-weight:500;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .brand small{font-family:var(--body);font-size:10px;letter-spacing:.3em;color:var(--accent);font-weight:500}
+.guide-link{font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;margin-right:auto;white-space:nowrap}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{height:36px;padding:0 14px;border-radius:999px;color:var(--fg-2)}
@@ -203,7 +204,7 @@ img{max-width:100%;display:block}
 </style>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><span>QIQI</span><small>ADMIN</small></a>
+  <a class="brand" href="#"><span>QIQI</span><small>ADMIN</small></a><a class="guide-link" href="guide.html" target="_blank" rel="noopener">操作教學</a>
   <nav class="tabs" id="tabs"><button data-tab="kittens" class="on">幼貓管理</button><button data-tab="cats">種貓管理</button><button data-tab="news">公告</button><button data-tab="content">網站內容</button><button data-tab="info">店家資訊</button><button data-tab="settings">設定</button></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty" style="margin-top:24px">載入中…</div></main>
@@ -323,6 +324,10 @@ const LISTS = {
            fields:[{k:'title',label:'步驟名稱',req:1,ph:'例：預約參觀'},{k:'body',label:'說明',type:'textarea'},{k:'when',label:'時間點',ph:'例：幼貓滿 6 週後'}] },
   notes: { path:'adopt.notes', name:'領養須知', label:x=>x.q, sub:x=>x.a,
            fields:[{k:'q',label:'標題',req:1,ph:'例：健康保證'},{k:'a',label:'內容',type:'textarea',req:1}] },
+  services: { path:'services', name:'住宿與服務', label:x=>x.title, sub:x=>x.note||x.body||'',
+           fields:[{k:'title',label:'服務名稱',req:1,ph:'例：貓咪住宿'},{k:'body',label:'介紹',type:'textarea',ph:'可以換行。例：房型、每日照顧內容、入住需要準備的東西。'},{k:'note',label:'補充',ph:'例：每晚 NT$600 起，實際依檔期報價',hint:'會用小字顯示在卡片下方，可放價格或注意事項。'}] },
+  igPosts: { path:'igPosts', name:'Instagram 貼文', label:x=>x.url.replace('https://www.instagram.com/',''), sub:()=>'首頁只顯示前三則',
+           fields:[{k:'url',label:'貼文網址',req:1,ph:'https://www.instagram.com/p/…',hint:'在 Instagram 貼文按「分享」→「複製連結」後貼上。',check:v=>/^https:\/\/www\.instagram\.com\/(?:[\w.]+\/)?(p|reel)\/[\w-]+/.test(v)||'貼文網址要以 https://www.instagram.com/ 開頭，並包含 /p/ 或 /reel/。'}] },
   team:  { path:'about.team', name:'團隊成員', label:x=>x.name, sub:x=>x.role||'',
            fields:[{k:'name',label:'名字',req:1},{k:'role',label:'職稱',ph:'例：貓舍主人'},{k:'bio',label:'介紹',type:'textarea'}] },
   creds: { path:'about.creds', name:'證照與資格', label:x=>x.title, sub:x=>[x.desc,x.note].filter(Boolean).join(' · '),
@@ -351,6 +356,7 @@ function itemForm(key, idx){
       const v = Object.fromEntries(L.fields.map(f => [f.k, el.querySelector(`[data-f="${f.k}"] input, [data-f="${f.k}"] textarea`).value.trim()]));
       const bad = L.fields.find(f => f.req && !v[f.k]);
       if (bad) { const fe = el.querySelector(`[data-f="${bad.k}"]`); fe.classList.add('invalid'); fe.querySelector('input,textarea').focus(); toast(`請填寫${bad.label}`, true); return; }
+      for (const f of L.fields) { const r = f.check && v[f.k] ? f.check(v[f.k]) : true; if (r !== true) { el.querySelector(`[data-f="${f.k}"]`).classList.add('invalid'); toast(r, true); return; } }
       if (isNew) { list.push(v); closeSheet(); change(`新增${L.name}：${L.label(v, list.length-1)}`); }
       else { Object.assign(x, v); closeSheet(); change(`修改${L.name}：${L.label(v, idx)}`); }
     });
@@ -364,10 +370,12 @@ function viewNews(){
 }
 function viewContent(){
   return `
-  <div class="head"><div><h1>網站內容</h1><div class="meta">「關於我們」與「領養流程」頁的文字。用 ↑ ↓ 調整顯示順序。</div></div></div>
+  <div class="head"><div><h1>網站內容</h1><div class="meta">首頁、「關於我們」與「領養流程」頁的內容。用 ↑ ↓ 調整顯示順序。</div></div></div>
   <section class="card form-card"><h2>關於我們：內文</h2><p class="note">空一行就是新的一段。一行用「## 」開頭是小標題，每行用「- 」開頭是條列。店內照片會放在第一個小標題前面。</p>
     <div class="field" style="margin-top:14px"><textarea class="tall" id="aboutBody">${esc(draft.about.body)}</textarea></div>
     <div class="acts"><button class="btn" id="saveAbout">套用內文</button></div></section>
+  ${listSection('services','關於我們頁的「住宿與服務」，沒有資料時整區與選單入口都會隱藏')}
+  ${listSection('igPosts','首頁的「Instagram 最新貼文」，依這裡的順序顯示前三則')}
   ${listSection('team','關於我們頁的「團隊」')}
   ${listSection('creds','關於我們頁的「證照與資格」')}
   ${listSection('faq','關於我們頁的「常見問題」')}
@@ -410,7 +418,7 @@ function viewSettings(){
   <div class="card"><h2>網站</h2>
     <div class="kv"><span>前台網址</span><a href="${SITE_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${SITE_URL}</a><span>上次發佈</span><b class="mono">${base.updated ? esc(base.updated.replace('T',' ').slice(0,16)) : '—'}</b><span>資料筆數</span><b>${Object.keys(draft.cats).length} 隻種貓、${Object.keys(draft.litters).length} 胎、${draft.kittens.length} 隻幼貓、${draft.news.length} 則公告、${draft.faq.length} 題常見問題</b></div>
     <div class="acts"><button class="btn ghost" id="reload">重新讀取網站資料</button></div><p class="note" style="margin-top:8px">重新讀取會捨棄這台裝置上未發佈的草稿。</p></div>
-  <div class="card"><h2>怎麼用</h2><ol><li>「新增一胎」先選爸媽與出生日，再逐隻新增幼貓。新的一胎預設未上架，填好再打開「上架」。</li><li>幼貓找到家了，直接點那一列右邊的「已預訂」或「已送養」。</li><li>所有修改都先存成草稿，按下方「發佈到網站」才會真的更新，約一分鐘後生效。</li><li>照片請用直式或接近 4:5 的構圖，上傳時會自動縮小壓縮。</li><li>「公告」「網站內容」「店家資訊」的修改一樣先存成草稿，跟幼貓的修改一起發佈。</li></ol></div>`;
+  <div class="card"><h2>怎麼用</h2><p>完整的圖文步驟請看 <a href="guide.html" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">操作教學</a>。</p><ol><li>「新增一胎」先選爸媽與出生日，再逐隻新增幼貓。新的一胎預設未上架，填好再打開「上架」。</li><li>幼貓找到家了，直接點那一列右邊的「已預訂」或「已送養」。</li><li>所有修改都先存成草稿，按下方「發佈到網站」才會真的更新，約一分鐘後生效。</li><li>照片請用直式或接近 4:5 的構圖，上傳時會自動縮小壓縮。</li><li>「公告」「網站內容」「店家資訊」的修改一樣先存成草稿，跟幼貓的修改一起發佈。</li></ol></div>`;
 }
 
 /* ---------- 表單面板 ---------- */
@@ -580,7 +588,7 @@ function toast(html, err=false, ms=3500){ const t = document.getElementById('toa
 
 /* 舊版資料或舊草稿沒有公告、內容、店家資訊等欄位時補上空值，畫面才不會出錯。 */
 function normalize(d){
-  d.cats ||= {}; d.litters ||= {}; d.kittens ||= []; d.news ||= []; d.faq ||= []; d.info ||= {};
+  d.cats ||= {}; d.litters ||= {}; d.kittens ||= []; d.news ||= []; d.faq ||= []; d.services ||= []; d.igPosts = (d.igPosts||[]).map(x => typeof x === 'string' ? { url:x } : x); d.info ||= {};
   d.adopt = { steps:[], notes:[], ...(d.adopt||{}) }; d.about = { body:'', team:[], creds:[], ...(d.about||{}) };
   return d;
 }

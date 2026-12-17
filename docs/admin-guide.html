@@ -1,0 +1,167 @@
+<title>錡錡貓舍 後台操作教學</title>
+<link rel="icon" type="image/png" href="img/favicon.png?v=2">
+<style>
+:root{--bg:#EFE2CA;--card:#FAF4E8;--fg:#2A1F14;--fg-2:#5E4A33;--fg-3:#735D41;--line:#DBC9A9;--accent:#7A5C38;--honey:#F6D387;
+  --font:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#1F1810;--card:#2E2419;--fg:#EFE2CA;--fg-2:#CDB796;--fg-3:#A08A6C;--line:#43362A;--accent:#F6D387;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.75;padding:0 20px 96px;overflow-wrap:anywhere}
+@media (max-width:640px){table,tbody,tr,th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:0}}
+.wrap{max-width:760px;margin:0 auto}
+header{padding:56px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin:0;text-wrap:balance}
+header p{color:var(--fg-2);margin:12px 0 0}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 26px;margin-top:28px}
+nav.toc b{display:block;margin-bottom:6px}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px}
+nav.toc a{color:var(--accent)}
+section{margin-top:48px}
+h2{font-size:24px;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;font-weight:700;margin:24px 0 6px}
+p,li{color:var(--fg-2)}
+ol,ul{padding-left:22px}
+li{margin-bottom:6px}
+b,strong{color:var(--fg)}
+kbd{font-family:inherit;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap;color:var(--fg)}
+.tip{background:var(--honey);color:#2A1F14;border-radius:18px;padding:14px 20px;margin-top:16px}
+.tip b{color:#2A1F14}
+pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;white-space:pre-wrap;font-family:inherit;font-size:15px;color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;color:var(--fg-2)}
+th{color:var(--fg);font-weight:700;width:34%}
+@media (max-width:640px){nav.toc ol{columns:1}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>錡錡貓舍 後台操作教學</h1>
+  <p>這份教學說明怎麼用後台更新網站上的幼貓、種貓、公告和店家資料。所有修改都在瀏覽器完成，不需要碰程式碼。</p>
+</header>
+
+<nav class="toc"><b>目錄</b><ol>
+  <li><a href="#start">第一次使用</a></li>
+  <li><a href="#publish">草稿與發佈</a></li>
+  <li><a href="#kittens">幼貓管理</a></li>
+  <li><a href="#cats">種貓管理</a></li>
+  <li><a href="#news">公告</a></li>
+  <li><a href="#content">網站內容</a></li>
+  <li><a href="#info">店家資訊</a></li>
+  <li><a href="#line">網站上的 LINE 洽詢</a></li>
+  <li><a href="#photo">照片建議</a></li>
+  <li><a href="#trouble">遇到問題時</a></li>
+</ol></nav>
+
+<section id="start">
+  <h2>1. 第一次使用</h2>
+  <ol>
+    <li>用手機或電腦開啟後台網址：<b>https://kev0623.github.io/qiqi_cattery/admin.html</b>。建議加入書籤或加到手機主畫面。</li>
+    <li>點上方的 <kbd>設定</kbd>，在「發佈金鑰」貼上網站管理者給您的金鑰，按 <kbd>儲存金鑰</kbd>。看到「金鑰可以使用」就完成了。</li>
+    <li>同一台裝置之後不用再輸入。換手機、換電腦，或清除了瀏覽器資料，要再貼一次。</li>
+  </ol>
+  <div class="tip"><b>金鑰就像網站的鑰匙</b>，請不要傳給別人，也不要貼在社群或群組裡。如果懷疑外流，請通知網站管理者換一把新的。</div>
+</section>
+
+<section id="publish">
+  <h2>2. 草稿與發佈</h2>
+  <p>在後台做的每一個修改，都會先存成<b>草稿</b>，只存在您這台裝置上，網站還不會變。</p>
+  <ol>
+    <li>有未發佈的修改時，畫面下方會出現深色長條，寫著「有幾項未發佈的變更」。</li>
+    <li>確認都改好了，按 <kbd>發佈到網站</kbd>。約一分鐘後，網站就會更新。</li>
+    <li>改錯了想全部重來，按 <kbd>捨棄</kbd>，草稿會回到網站目前的樣子。</li>
+  </ol>
+  <p>關掉瀏覽器也不會遺失草稿，下次打開後台會自動還原。</p>
+</section>
+
+<section id="kittens">
+  <h2>3. 幼貓管理</h2>
+  <h3>新增一胎</h3>
+  <ol>
+    <li>按右上角 <kbd>＋ 新增一胎</kbd>，選母貓、父貓，填出生日期。預計離家日會自動算成出生後 16 週，可以自己調整。</li>
+    <li>新的一胎預設<b>不會出現在網站上</b>。等幼貓都建好、照片都上傳了，再打開那一胎右上角的 <kbd>上架</kbd> 開關。</li>
+  </ol>
+  <h3>新增或修改幼貓</h3>
+  <ol>
+    <li>在那一胎底下按 <kbd>＋ 新增幼貓到這一胎</kbd>。要修改已經建好的幼貓，點牠的名字。</li>
+    <li>填名字、性別、花色、狀態、一句話介紹，勾選已完成的疫苗、驅蟲、晶片、基因檢測。</li>
+    <li>如果這隻幼貓有 Instagram 貼文，可以貼上貼文連結，網站上會出現「在 Instagram 看更多照片與影片」。</li>
+  </ol>
+  <h3>幼貓找到家了</h3>
+  <p>不用打開表單，直接點那一列右邊的 <kbd>已預訂</kbd> 或 <kbd>已送養</kbd>。已送養的孩子會移到「送養相簿」。</p>
+  <h3>刪除</h3>
+  <p>刪除按鈕要按兩次才會生效，避免誤刪。一胎裡還有幼貓時不能刪除整胎。</p>
+</section>
+
+<section id="cats">
+  <h2>4. 種貓管理</h2>
+  <ol>
+    <li>按 <kbd>＋ 新增種公</kbd> 或 <kbd>＋ 新增種母</kbd>。名字和出生日期是必填。</li>
+    <li>「檢測與資料」和「文件」可以一列一列新增，例如 PKD、HCM 的檢測結果和日期。沒填結果的列不會儲存。</li>
+    <li>已經有胎使用的種貓不能刪除，要先刪除或修改那幾胎。</li>
+  </ol>
+</section>
+
+<section id="news">
+  <h2>5. 公告</h2>
+  <p>公休、新生兒、活動等消息都可以發公告。有公告時，網站的選單、首頁和頁尾才會出現「公告」；沒有公告時會自動隱藏。</p>
+  <ol>
+    <li>按 <kbd>＋ 新增公告</kbd>，填日期、分類、標題、內文。內文可以換行。</li>
+    <li>公告依日期排列，最新的在上面，首頁只顯示最新三則。</li>
+    <li>過期的公告點進去按 <kbd>刪除這一筆</kbd>。</li>
+  </ol>
+</section>
+
+<section id="content">
+  <h2>6. 網站內容</h2>
+  <h3>關於我們：內文</h3>
+  <p>直接在大框框裡修改文字，改完按 <kbd>套用內文</kbd>。格式規則如下：</p>
+<pre>空一行 → 新的一段
+## 我們的理念 → 一行用「## 」開頭是小標題
+- 第一點 → 每行用「- 」開頭是條列</pre>
+  <h3>住宿與服務</h3>
+  <p>貓咪住宿或其他服務的介紹。每一項有名稱、介紹和補充（可以放價格或注意事項）。網站只提供介紹，訪客會用 LINE 詢問檔期，沒有線上訂房。</p>
+  <h3>Instagram 貼文</h3>
+  <p>首頁會展示這裡的前三則貼文。在 Instagram 貼文按「分享」，再按「複製連結」，貼到後台就可以。用 ↑ ↓ 調整順序。</p>
+  <h3>團隊、證照、常見問題、領養步驟、領養須知</h3>
+  <p>點一筆就能修改，按 <kbd>＋ 新增</kbd> 加一筆，用 ↑ ↓ 調整在網站上的順序。整個清單都刪光時，網站上那一區會自動隱藏。</p>
+</section>
+
+<section id="info">
+  <h2>7. 店家資訊</h2>
+  <p>LINE、電話、Instagram、Facebook、營業時間、地址、地圖連結、許可證字號，以及 Google 評論的星等和則數，都在這裡修改。改完按 <kbd>套用店家資訊</kbd>，再發佈。</p>
+  <ul>
+    <li>營業時間、地址、電話請和 Google 地圖上登記的資料一致。</li>
+    <li>Google 評論的星等和則數會變動，請一併更新「紀錄時間」，網站會註明是哪個月的數字。</li>
+    <li>欄位留空，網站上那一列就不顯示。</li>
+  </ul>
+</section>
+
+<section id="line">
+  <h2>8. 網站上的 LINE 洽詢</h2>
+  <p>網站的「預約看貓」和「登記候補」表單不會把資料存在網站上。訪客填完按送出，手機會打開 LINE，訊息已經幫他寫好，按傳送後您就會在 LINE 官方帳號收到，像這樣：</p>
+<pre>您好，我想預約看貓。
+想看的孩子：小冬瓜（焦糖藍金，女生）
+稱呼：林小姐
+期望時段：週末</pre>
+  <p>幼貓頁也有 <kbd>用 LINE 詢問</kbd> 按鈕，會帶入那隻幼貓的名字。所以請記得定期查看 LINE 官方帳號的訊息。</p>
+</section>
+
+<section id="photo">
+  <h2>9. 照片建議</h2>
+  <ul>
+    <li>用直式照片，比例接近 4:5（手機的人像或 4:5 裁切）。</li>
+    <li>上傳時會自動縮小並壓縮，不用先處理，原圖直接選就可以。</li>
+    <li>請只用貓舍自己拍的照片，或已取得授權的照片。</li>
+  </ul>
+</section>
+
+<section id="trouble">
+  <h2>10. 遇到問題時</h2>
+  <table>
+    <tr><th>畫面寫「金鑰無效或已過期」</th><td>金鑰有使用期限。請網站管理者提供新的金鑰，到 <kbd>設定</kbd> 重新貼上。</td></tr>
+    <tr><th>發佈失敗</th><td>先確認網路正常再按一次。草稿不會不見。連續失敗請截圖給網站管理者。</td></tr>
+    <tr><th>發佈後網站沒變</th><td>等一到兩分鐘，再重新整理網站。手機可以把網頁關掉重開。</td></tr>
+    <tr><th>兩個人用不同手機同時改</th><td>後發佈的人會蓋掉先發佈的人的修改。請約好同一時間只由一個人改，或改之前先到 <kbd>設定</kbd> 按 <kbd>重新讀取網站資料</kbd>。</td></tr>
+    <tr><th>網站壞掉、連結失效</th><td>驗收合格後一年內，網站管理者提供免費維護，收到通知後三個工作日內回覆。</td></tr>
+  </table>
+</section>
+</div>

@@ -28,5 +28,12 @@
 - 店家資訊：一張表單，網址欄位只接受 https。欄位留空時前台不顯示那一列；星等或則數空白時評論區隱藏。
 - 發佈時整份資料寫回；舊草稿缺欄位時以線上資料補齊。
 
+## 依合約附件一補齊（2026-12-17）
+- 洽詢導向官方 LINE：預約／候補表單不存資料，送出時組成訊息並開啟 `line.me/R/oaMessage/<ID>/?<訊息>`；幼貓頁有「用 LINE 詢問」。
+- 住宿與服務：`services`（title、body、note），顯示在關於我們頁，`#services` 直達；沒資料時區塊與選單入口隱藏。
+- Instagram 貼文展示：`igPosts`（url），首頁顯示前三則官方內嵌（CSP frame-src 加 instagram.com）。網址只取貼文代碼重組。
+- 基礎 SEO：description、canonical、Open Graph、PetStore 結構化資料、noscript 簡介、`sitemap.xml`。
+- 操作教學：`docs/admin-guide.html` 建置成 `guide.html`，後台頂欄與設定頁有連結。
+
 ## 不在範圍
-詢問信箱管理（表單目前沒有後端）；帳號密碼登入；多人同時編輯的合併。
+線上預約系統、LINE 通知（合約附件一列為不包含）；帳號密碼登入；多人同時編輯的合併。
