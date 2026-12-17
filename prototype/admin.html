@@ -208,7 +208,7 @@ const SITE_URL = 'https://kev0623.github.io/qiqi_cattery/';
 const ROLE = { king:'種公', queen:'種母' }, ROLE_SEX = { king:'男生', queen:'女生' };
 const CAT_IMG_DIR = 'img/cats';
 const DEFAULT_TESTS = ['PKD（多囊腎）','HCM 基因（MYBPC3）','FIV / FeLV','血型'], DEFAULT_DOCS = ['血統書','疫苗紀錄','基因檢測報告'];
-const STATUS = { available:'可預約', reserved:'已預訂', adopted:'已送養' };
+const STATUS = { available:'可預約', reserved:'已預訂', adopted:'已有家' };
 const CHECKS = [['vaccine','疫苗'],['deworm','驅蟲'],['chip','晶片'],['genetic','基因檢測']];
 const COLORS = ['藍色','藍白','藍乳白','藍乳白三色','金漸層','銀漸層','藍金漸層','銀虎斑','銀虎斑白','乳色','淡紫','白色'];
 
@@ -407,7 +407,7 @@ function viewSettings(){
   <div class="card"><h2>網站</h2>
     <div class="kv"><span>前台網址</span><a href="${SITE_URL}" target="_blank" rel="noopener" style="color:var(--accent)">${SITE_URL}</a><span>上次發佈</span><b class="mono">${base.updated ? esc(base.updated.replace('T',' ').slice(0,16)) : '—'}</b><span>資料筆數</span><b>${Object.keys(draft.cats).length} 隻種貓、${Object.keys(draft.litters).length} 胎、${draft.kittens.length} 隻幼貓、${draft.news.length} 則公告、${draft.faq.length} 題常見問題</b></div>
     <div class="acts"><button class="btn ghost" id="reload">重新讀取網站資料</button></div><p class="note" style="margin-top:8px">重新讀取會捨棄這台裝置上未發佈的草稿。</p></div>
-  <div class="card"><h2>怎麼用</h2><p>完整的圖文步驟請看 <a href="guide.html" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">操作教學</a>。</p><ol><li>「新增一胎」先選爸媽與出生日，再逐隻新增幼貓。新的一胎預設未上架，填好再打開「上架」。</li><li>幼貓找到家了，直接點那一列右邊的「已預訂」或「已送養」。</li><li>所有修改都先存成草稿，按下方「發佈到網站」才會真的更新，約一分鐘後生效。</li><li>照片請用直式或接近 4:5 的構圖，上傳時會自動縮小壓縮。</li><li>「公告」「網站內容」「店家資訊」的修改一樣先存成草稿，跟幼貓的修改一起發佈。</li></ol></div>`;
+  <div class="card"><h2>怎麼用</h2><p>完整的圖文步驟請看 <a href="guide.html" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">操作教學</a>。</p><ol><li>「新增一胎」先選爸媽與出生日，再逐隻新增幼貓。新的一胎預設未上架，填好再打開「上架」。</li><li>幼貓找到家了，直接點那一列右邊的「已預訂」或「已有家」。</li><li>所有修改都先存成草稿，按下方「發佈到網站」才會真的更新，約一分鐘後生效。</li><li>照片請用直式或接近 4:5 的構圖，上傳時會自動縮小壓縮。</li><li>「公告」「網站內容」「店家資訊」的修改一樣先存成草稿，跟幼貓的修改一起發佈。</li></ol></div>`;
 }
 
 /* ---------- 表單面板 ---------- */

@@ -30,7 +30,7 @@
   --sage-soft:#DCE3C6;
   --amber:#8A5A16;       /* 已預訂 */
   --amber-soft:#F8E3B1;
-  --mute:#735D41;        /* 已送養 */
+  --mute:#735D41;        /* 已有家 */
   --mute-soft:#E2D2B5;
   --shadow:0 1px 2px rgba(42,31,20,.06),0 12px 32px -16px rgba(42,31,20,.28);
   --font-display:"Figtree","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -327,7 +327,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
     <thead><tr><th>使用者</th><th>進站目的</th><th>設計上要做到</th></tr></thead>
     <tbody>
       <tr><td>準飼主（主要）</td><td>看現在有哪些幼貓、什麼時候可以帶回家、怎麼預約</td><td>首頁三秒內看到「最新幼貓」入口；狀態一眼可辨；表單在手機上兩分鐘內填完</td></tr>
-      <tr><td>候補飼主</td><td>沒有合適的幼貓，想登記下一胎</td><td>每個已預訂／已送養的幼貓頁與列表底部都有候補入口</td></tr>
+      <tr><td>候補飼主</td><td>沒有合適的幼貓，想登記下一胎</td><td>每個已預訂／已有家的幼貓頁與列表底部都有候補入口</td></tr>
       <tr><td>同業與評審</td><td>查看種公種母的血統、檢測、歷代後代</td><td>種貓頁以資料卡呈現，可展開血統書與檢測報告原件</td></tr>
       <tr><td>貓舍主人（後台）</td><td>新胎上架、更改狀態、回覆詢問</td><td>後台用詞與前台一致；三步內完成上架；手機也能切換狀態</td></tr>
     </tbody>
@@ -354,7 +354,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
     <div class="sw"><div class="chip" style="background:#DBC9A9"></div><div class="lbl"><b>線</b><span>#DBC9A9 · 分隔線、邊框</span></div></div>
     <div class="sw"><div class="chip" style="background:#4F6B46"></div><div class="lbl"><b>可預約 Sage</b><span>#4F6B46 · 狀態</span></div></div>
     <div class="sw"><div class="chip" style="background:#8A5A16"></div><div class="lbl"><b>已預訂 Amber</b><span>#8A5A16 · 狀態</span></div></div>
-    <div class="sw"><div class="chip" style="background:#735D41"></div><div class="lbl"><b>已送養 Mute</b><span>#735D41 · 狀態</span></div></div>
+    <div class="sw"><div class="chip" style="background:#735D41"></div><div class="lbl"><b>已有家 Mute</b><span>#735D41 · 狀態</span></div></div>
   </div>
 
   <h3>字體</h3>
@@ -409,9 +409,9 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
   <div class="preview">
     <span class="pill ok">可預約</span>
     <span class="pill hold">已預訂</span>
-    <span class="pill done">已送養</span>
+    <span class="pill done">已有家</span>
   </div>
-  <p class="prose">三種狀態對應報價單「幼貓找家」的規格。顏色之外一律附文字，色弱使用者也能辨識。已送養的幼貓不下架，改以灰階呈現並進入「送養相簿」，成為貓舍的實績。</p>
+  <p class="prose">三種狀態對應報價單「幼貓找家」的規格。顏色之外一律附文字，色弱使用者也能辨識。已有家的幼貓不下架，改以灰階呈現並進入「送養相簿」，成為貓舍的實績。</p>
 
   <h3>幼貓卡</h3>
   <div class="preview" style="align-items:flex-start">
@@ -424,7 +424,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
       </div>
     </div>
     <div class="kcard">
-      <div class="ph" style="filter:saturate(.3) opacity(.85)"><span class="pill done">已送養</span></div>
+      <div class="ph" style="filter:saturate(.3) opacity(.85)"><span class="pill done">已有家</span></div>
       <div class="body">
         <div class="name">Milo</div>
         <div class="sub">英國短毛貓 · 藍白 · 男生</div>
@@ -504,7 +504,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
       <div class="frame">
         <div class="nav"><span class="logo">QIQI CATTERY</span><span class="links"><i></i><i></i><i></i><i></i></span></div>
         <div class="pad"><span class="ln d" style="width:120px;height:9px"></span><span class="ln" style="width:60%"></span>
-          <div style="display:flex;gap:6px;margin-top:4px"><span class="tag" style="font-size:8px;padding:1px 6px;background:var(--fg);color:var(--bg);border-color:var(--fg)">全部</span><span class="tag" style="font-size:8px;padding:1px 6px">可預約</span><span class="tag" style="font-size:8px;padding:1px 6px">已預訂</span><span class="tag" style="font-size:8px;padding:1px 6px">已送養</span><span class="tag" style="font-size:8px;padding:1px 6px;margin-left:auto">2026 春 ▾</span></div></div>
+          <div style="display:flex;gap:6px;margin-top:4px"><span class="tag" style="font-size:8px;padding:1px 6px;background:var(--fg);color:var(--bg);border-color:var(--fg)">全部</span><span class="tag" style="font-size:8px;padding:1px 6px">可預約</span><span class="tag" style="font-size:8px;padding:1px 6px">已預訂</span><span class="tag" style="font-size:8px;padding:1px 6px">已有家</span><span class="tag" style="font-size:8px;padding:1px 6px;margin-left:auto">2026 春 ▾</span></div></div>
         <div class="pad" style="padding-top:0"><span class="ln d" style="width:80px;height:6px"></span>
           <div class="cols" style="grid-template-columns:repeat(3,1fr)">
             <div class="blk img" style="aspect-ratio:4/5"><span class="cap" style="top:6px;bottom:auto;color:var(--sage)">可預約</span></div>
@@ -519,9 +519,9 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
     </div>
     <div class="boardside">
       <div><div class="k">GROUPING</div><h4>以「胎」為單位分組</h4><p>同一胎的幼貓放在同一列，列首標示母貓名與出生日期（例如「Luna 的孩子 · 2026.03.12」）。這是貓舍的語言，也讓飼主理解手足關係。</p></div>
-      <div><div class="k">FILTER</div><h4>篩選</h4><p>狀態切換與季別下拉，不做複雜篩選。預設顯示全部，已送養灰階排在最後。</p></div>
+      <div><div class="k">FILTER</div><h4>篩選</h4><p>狀態切換與季別下拉，不做複雜篩選。預設顯示全部，已有家灰階排在最後。</p></div>
       <div><div class="k">WAITLIST</div><h4>候補入口</h4><p>列表最底固定一條石灰色帶：「沒有找到合適的孩子？登記候補，下一胎第一時間通知您。」</p></div>
-      <div><div class="k">EMPTY</div><h4>空狀態</h4><p>全部送養時，列表位置改放一張大圖與候補按鈕，仍保留已送養的灰階列作為實績。</p></div>
+      <div><div class="k">EMPTY</div><h4>空狀態</h4><p>全部送養時，列表位置改放一張大圖與候補按鈕，仍保留已有家的灰階列作為實績。</p></div>
     </div>
   </div>
 
@@ -553,7 +553,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
       <div><div class="k">LAYOUT</div><h4>左圖右文，捲動時右欄固定</h4><p>左側 4:5 主圖與縮圖列，有影片時主圖位置優先放影片。右側資料欄在桌機捲動時固定，手機則圖在上文在下。</p></div>
       <div><div class="k">DATA CARD</div><h4>資料欄位</h4>
         <ul><li>狀態、名字、一句介紹</li><li>品種／花色／性別／出生日期／週齡／預計離家日</li><li>離家前完成項目：疫苗、驅蟲、晶片、基因檢測（由後台勾選）</li><li>主按鈕「預約看貓」，下方文字按鈕「了解領養流程」</li></ul></div>
-      <div><div class="k">STATE</div><h4>狀態決定按鈕</h4><p>可預約：預約看貓。已預訂：加入候補（本胎或下一胎）。已送養：查看送養相簿與候補。按鈕文案由狀態自動切換，後台不需另設。</p></div>
+      <div><div class="k">STATE</div><h4>狀態決定按鈕</h4><p>可預約：預約看貓。已預訂：加入候補（本胎或下一胎）。已有家：查看送養相簿與候補。按鈕文案由狀態自動切換，後台不需另設。</p></div>
       <div><div class="k">LINEAGE</div><h4>父母與手足</h4><p>石灰底色帶連結到父母的種貓頁與同胎手足，把「幼貓找家」與「種公種母」串起來。</p></div>
     </div>
   </div>
@@ -600,7 +600,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
       <div><div class="k">LIST /cats</div><h4>總覽頁</h4><p>分「種公 Kings」與「種母 Queens」兩段，每隻一張 4:5 卡，卡上只放名字、品種、花色。不放狀態標籤。</p></div>
       <div><div class="k">PROFILE</div><h4>個別頁</h4><p>橫幅全身照，下方左文右表。左側 150 字的個性描述；右側資料卡列出登錄名、品種、花色、出生、血型、檢測結果。</p></div>
       <div><div class="k">DOCUMENTS</div><h4>血統書、疫苗、基因檢測</h4><p>三張文件卡，點擊開啟燈箱顯示掃描原件或報告 PDF。基因欄位採固定格式（例如 PKD N/N、HCM N/N），並標示檢測機構與日期。</p></div>
-      <div><div class="k">OFFSPRING</div><h4>歷代後代</h4><p>以胎為單位的方形縮圖牆，每胎標出生年月與隻數，點擊回到該胎幼貓頁。已送養的孩子在這裡是驕傲，不做灰階。</p></div>
+      <div><div class="k">OFFSPRING</div><h4>歷代後代</h4><p>以胎為單位的方形縮圖牆，每胎標出生年月與隻數，點擊回到該胎幼貓頁。已有家的孩子在這裡是驕傲，不做灰階。</p></div>
     </div>
   </div>
 </section>
@@ -646,7 +646,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
         <tbody>
           <tr><td>Hazel</td><td class="mono">Luna · 2026.03.12</td><td>女 · 藍金漸層</td><td><span class="pill ok">可預約</span></td><td><span class="switch"></span></td></tr>
           <tr><td>Oslo</td><td class="mono">Luna · 2026.03.12</td><td>男 · 藍金漸層</td><td><span class="pill hold">已預訂</span></td><td><span class="switch"></span></td></tr>
-          <tr><td>Milo</td><td class="mono">Coco · 2025.11.02</td><td>男 · 藍白</td><td><span class="pill done">已送養</span></td><td><span class="switch"></span></td></tr>
+          <tr><td>Milo</td><td class="mono">Coco · 2025.11.02</td><td>男 · 藍白</td><td><span class="pill done">已有家</span></td><td><span class="switch"></span></td></tr>
           <tr><td>（草稿）Pepper</td><td class="mono">Luna · 2026.03.12</td><td>女 · 藍白</td><td><span class="pill ok">可預約</span></td><td><span class="switch off"></span></td></tr>
         </tbody>
       </table></div>
@@ -654,7 +654,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
   </div>
   <div class="grid g3" style="margin-top:18px">
     <div class="note"><div class="eyebrow">Litter first</div><h4>以「胎」建立</h4><p class="prose" style="font-size:14px">新增一胎時先選母貓、父貓與出生日期，再逐隻填名字、性別、花色並上傳照片。父母資料自動帶入幼貓頁的血統區塊。</p></div>
-    <div class="note"><div class="eyebrow">Status</div><h4>狀態與上下架分開</h4><p class="prose" style="font-size:14px">狀態是給飼主看的資訊（可預約／已預訂／已送養），上架開關決定前台是否顯示。兩者分開，才能先建好草稿再一次公開。</p></div>
+    <div class="note"><div class="eyebrow">Status</div><h4>狀態與上下架分開</h4><p class="prose" style="font-size:14px">狀態是給飼主看的資訊（可預約／已預訂／已有家），上架開關決定前台是否顯示。兩者分開，才能先建好草稿再一次公開。</p></div>
     <div class="note"><div class="eyebrow">Inbox</div><h4>詢問與候補</h4><p class="prose" style="font-size:14px">表單送出的資料列表，可標記「已聯絡」「已成交」「取消」，並一鍵複製聯絡方式。候補可依偏好花色篩選。</p></div>
   </div>
   <ul class="list" style="margin-top:18px">
@@ -754,7 +754,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--fg-3
     <li>貓舍正式名稱、英文名與是否已有 Logo；若無，已取得貓舍 Logo，導覽列使用 Logo 加中文店名。</li>
     <li>主要繁育品種（本書以英國短毛貓為示意，會影響配色調性與照片風格）。</li>
     <li>幼貓是否公開顯示價格區間，或僅於詢問後告知。</li>
-    <li>已送養幼貓是否保留在列表中以灰階顯示，或僅進入送養相簿。</li>
+    <li>已有家幼貓是否保留在列表中以灰階顯示，或僅進入送養相簿。</li>
     <li>後台偏好自建（Supabase）或使用現成 CMS。</li>
   </ul>
 </section>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-koWmMN0LvC+FZDdtcuNAXJx1mdYon700SNo3fcEfjxU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://www.instagram.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FzGw5ll9QOlL+QXUrrmIE0x5yYn16/t9fu56vrbNKeA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://www.instagram.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>錡錡貓舍｜新竹竹北英國短毛貓舍</title>
@@ -802,7 +802,7 @@ function fillChrome(){
 }
 
 /* ---------- Helpers ---------- */
-const STATUS = {available:'可預約',reserved:'已預訂',adopted:'已送養'};
+const STATUS = {available:'可預約',reserved:'已預訂',adopted:'已有家'};
 const fmt = d => d.replace(/-/g,'.');
 const weeks = d => Math.floor((TODAY - new Date(d))/(7*864e5));
 const ageText = d => { const w = weeks(d); if (w < 20) return `${w} 週齡`; const m = Math.floor(w/4.345); if (m < 24) return `${m} 個月`; return `${Math.floor(m/12)} 歲`; };

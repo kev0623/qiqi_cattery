@@ -792,7 +792,7 @@ function fillChrome(){
 }
 
 /* ---------- Helpers ---------- */
-const STATUS = {available:'可預約',reserved:'已預訂',adopted:'已送養'};
+const STATUS = {available:'可預約',reserved:'已預訂',adopted:'已有家'};
 const fmt = d => d.replace(/-/g,'.');
 const weeks = d => Math.floor((TODAY - new Date(d))/(7*864e5));
 const ageText = d => { const w = weeks(d); if (w < 20) return `${w} 週齡`; const m = Math.floor(w/4.345); if (m < 24) return `${m} 個月`; return `${Math.floor(m/12)} 歲`; };
