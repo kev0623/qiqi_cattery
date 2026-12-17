@@ -173,7 +173,7 @@ img{max-width:100%;display:block}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;margin-top:10px}
 .kv span{color:var(--fg-3)}
 
-/* 內容清單（公告、常見問題、領養流程、團隊、證照） */
+/* 內容清單（公告、常見問題、飼養流程、團隊、證照） */
 .row.plain{grid-template-columns:1fr auto}
 .row .info span.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .move{display:flex;gap:2px}
@@ -303,15 +303,15 @@ function viewCats(){
 }
 const litterCount = slug => Object.values(draft.litters).filter(l=>l.dam===slug||l.sire===slug).length;
 
-/* ---------- 內容清單：公告、常見問題、領養流程、團隊、證照共用同一套編輯方式 ---------- */
+/* ---------- 內容清單：公告、常見問題、飼養流程、團隊、證照共用同一套編輯方式 ---------- */
 const LISTS = {
   news:  { path:'news', name:'公告', label:x=>x.title, sub:x=>`${fmt(x.date)} · ${x.tag||'公告'}`, sort:(a,b)=>String(b.date).localeCompare(String(a.date)),
            fields:[{k:'date',label:'日期',type:'date',req:1},{k:'tag',label:'分類',ph:'例：新生兒、休假、活動',hint:'沒填會顯示「公告」。'},{k:'title',label:'標題',req:1,ph:'例：12 月 24 日到 26 日公休'},{k:'body',label:'內文',type:'textarea',ph:'可以換行。'}] },
   faq:   { path:'faq', name:'常見問題', label:x=>x.q, sub:x=>x.group,
            fields:[{k:'group',label:'分類',req:1,ph:'例：預約與參觀',suggest:()=>[...new Set(draft.faq.map(x=>x.group))],hint:'同分類的問題會排在一起，分類順序依第一題出現的位置。'},{k:'q',label:'問題',req:1},{k:'a',label:'回答',type:'textarea',req:1}] },
-  steps: { path:'adopt.steps', name:'領養步驟', label:(x,i)=>`${i+1}. ${x.title}`, sub:x=>x.when||'',
+  steps: { path:'adopt.steps', name:'飼養步驟', label:(x,i)=>`${i+1}. ${x.title}`, sub:x=>x.when||'',
            fields:[{k:'title',label:'步驟名稱',req:1,ph:'例：預約參觀'},{k:'body',label:'說明',type:'textarea'},{k:'when',label:'時間點',ph:'例：幼貓滿 6 週後'}] },
-  notes: { path:'adopt.notes', name:'領養須知', label:x=>x.q, sub:x=>x.a,
+  notes: { path:'adopt.notes', name:'飼養須知', label:x=>x.q, sub:x=>x.a,
            fields:[{k:'q',label:'標題',req:1,ph:'例：健康保證'},{k:'a',label:'內容',type:'textarea',req:1}] },
   services: { path:'services', name:'住宿與服務', label:x=>x.title, sub:x=>x.note||x.body||'',
            fields:[{k:'title',label:'服務名稱',req:1,ph:'例：貓咪住宿'},{k:'body',label:'介紹',type:'textarea',ph:'可以換行。例：房型、每日照顧內容、入住需要準備的東西。'},{k:'note',label:'補充',ph:'例：每晚 NT$600 起，實際依檔期報價',hint:'會用小字顯示在卡片下方，可放價格或注意事項。'}] },
@@ -359,7 +359,7 @@ function viewNews(){
 }
 function viewContent(){
   return `
-  <div class="head"><div><h1>網站內容</h1><div class="meta">首頁、「關於我們」與「領養流程」頁的內容。用 ↑ ↓ 調整顯示順序。</div></div></div>
+  <div class="head"><div><h1>網站內容</h1><div class="meta">首頁、「關於我們」與「飼養流程」頁的內容。用 ↑ ↓ 調整顯示順序。</div></div></div>
   <section class="card form-card"><h2>關於我們：內文</h2><p class="note">空一行就是新的一段。一行用「## 」開頭是小標題，每行用「- 」開頭是條列。店內照片會放在第一個小標題前面。</p>
     <div class="field" style="margin-top:14px"><textarea class="tall" id="aboutBody">${esc(draft.about.body)}</textarea></div>
     <div class="acts"><button class="btn" id="saveAbout">套用內文</button></div></section>
@@ -368,8 +368,8 @@ function viewContent(){
   ${listSection('team','關於我們頁的「團隊」')}
   ${listSection('creds','關於我們頁的「證照與資格」')}
   ${listSection('faq','關於我們頁的「常見問題」')}
-  ${listSection('steps','領養流程頁的時間軸')}
-  ${listSection('notes','領養流程頁的「領養須知」')}`;
+  ${listSection('steps','飼養流程頁的時間軸')}
+  ${listSection('notes','飼養流程頁的「飼養須知」')}`;
 }
 const INFO = [
   {k:'line',label:'Line 官方帳號 ID',ph:'@252djadk',hint:'含 @。「加入 Line」按鈕和右下角的 LINE 按鈕會連到這個帳號。'},
